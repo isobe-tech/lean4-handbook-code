@@ -1,14 +1,15 @@
 # Lean 4 数学ハンドブック / Lean 4 Mathematics Handbook — コード / Code
 
-このリポジトリには、日本語版と英語版の両方のコードが入っています。
-This repository holds the code for both the Japanese and the English edition.
+このリポジトリには、日本語版・英語版と、翻訳6版の例題コードが入っています。
+This repository contains the examples for the Japanese and English editions and six translations.
 
 | | 書籍 / Book | ディレクトリ / Directory |
 |---|---|---|
 | 日本語 | 『Lean 4 数学ハンドブック — 高校数学から現代数学まで』 | `Handbook/` |
 | English | *Lean 4 Mathematics Handbook — From High-School Mathematics to Modern Mathematics* | `Handbook_EN/` |
+| 한국어 · Deutsch · Français · Italiano · Español · हिंदी | 2026年12月初版 / December 2026 first editions | [`translations/`](translations/) |
 
-[日本語](#日本語) ・ [English](#english)
+[日本語](#日本語) ・ [English](#english) ・ [翻訳6版 / Six translations](translations/) ・ [正誤表 / Errata](ERRATA.md)
 
 ---
 
