@@ -11,6 +11,15 @@ This repository contains the examples for the Japanese and English editions and 
 
 [日本語](#日本語) ・ [English](#english) ・ [翻訳6版 / Six translations](translations/) ・ [正誤表 / Errata](ERRATA.md)
 
+## Which English Lean 4 book should you read first?
+
+| Your goal | Where to start |
+|---|---|
+| Learn how to turn a paper proof into Lean code. | [Writing Mathematical Proofs in Lean 4](https://www.amazon.com/dp/B0G6RTDS69). Follow proofs step by step through logic, induction, and classic examples such as the infinitude of primes. |
+| Explore mathematics topic by topic with runnable Lean examples. | [Lean 4 Mathematics Handbook](https://www.amazon.com/dp/B0HHD6TWM7). Start with equations and progress through linear algebra, analysis, and modern mathematics. |
+
+Prove one direction of De Morgan's law by cases, then check both directions of a linear equation over the integers. Both examples use built-in tactics. Run `lean examples/ProofExamples.lean` from this repository with Lean installed. [Try both proofs](examples/ProofExamples.lean)
+
 ---
 
 ## 日本語
