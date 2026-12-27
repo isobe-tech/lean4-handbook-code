@@ -14,4 +14,11 @@ example {U : Set ℂ} {c : ℂ} {f : ℂ → ℂ}
   Complex.eqOn_of_isPreconnected_of_isMaxOn_norm hc ho hd hcU hm
 -- BOOK: end max-principle
 
+-- BOOK: begin schwarz-strict
+example (z : ℂ) (hz : 0 < ‖z‖) (h : ‖z‖ < 1) :
+    ‖z ^ 2‖ < ‖z‖ := by
+  rw [norm_pow, pow_two]
+  exact mul_lt_of_lt_one_right hz h
+-- BOOK: end schwarz-strict
+
 end Handbook.C26

@@ -4,7 +4,7 @@ import Mathlib
 namespace Handbook.C05
 
 -- BOOK: begin dec-decide
--- Decidable propositions can be verified by computation
+-- Both goals below have computable decision procedures.
 example : 3 + 4 = 7 := by decide
 
 example : ¬ (2 = 3) := by decide
@@ -14,19 +14,27 @@ example : ¬ (2 = 3) := by decide
 -- BOOK: end dec-decide
 
 -- BOOK: begin dec-bounded
--- Bounded universals and existentials become decidable too
+-- These predicates are decidable on a finite range.
 example : ∀ n < 5, n * n < 25 := by decide
 
 example : ∃ n < 10, n * n = 49 := by decide
 -- BOOK: end dec-bounded
 
 -- BOOK: begin dec-limit
--- Remove the bound and it is undecidable. You have no choice but to
--- write a proof.
+-- A single argument works for every natural number.
 example : ∀ n : ℕ, 0 ≤ n := by
   intro n
   exact Nat.zero_le n
 -- BOOK: end dec-limit
+
+-- BOOK: begin dec-unbounded
+def allNonnegative : Decidable (∀ n : ℕ, 0 ≤ n) :=
+  isTrue Nat.zero_le
+
+#eval @decide (∀ n : ℕ, 0 ≤ n) allNonnegative  -- true
+
+example : ∃ n : ℕ, n * n = 49 := ⟨7, by decide⟩
+-- BOOK: end dec-unbounded
 
 -- BOOK: begin dec-if
 -- Decidable instances are also used for the branching of if

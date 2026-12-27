@@ -7,7 +7,7 @@ open Lean
 
 -- BOOK: begin notation-basic
 -- Defining an operator with notation; the number gives its precedence
-notation:65 a " ⊕ᵢ " b => Nat.max a b
+local notation:65 a " ⊕ᵢ " b => Nat.max a b
 
 example : (3 ⊕ᵢ 5) = 5 := rfl
 -- BOOK: end notation-basic
@@ -15,7 +15,7 @@ example : (3 ⊕ᵢ 5) = 5 := rfl
 -- BOOK: begin notation-prefix
 -- Take care to choose a symbol that does not clash with an existing
 -- one (‖, for instance)
-prefix:max "S!" => Nat.succ
+local prefix:max "S!" => Nat.succ
 
 example : S!(3 : ℕ) = 4 := by decide
 -- BOOK: end notation-prefix
@@ -47,7 +47,7 @@ example : maxOf[3, 7, 2] = 7 := rfl
 -- BOOK: begin macro-tactic
 -- naming a combination of existing tactics
 macro "finish_arith" : tactic =>
-  `(tactic| first | omega | simp | ring)
+  `(tactic| first | omega | (simp; done) | ring)
 
 example (n : ℕ) (h : n > 3) : n ≥ 4 := by finish_arith
 

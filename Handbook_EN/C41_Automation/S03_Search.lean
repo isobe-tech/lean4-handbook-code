@@ -15,12 +15,11 @@ example (s t : Set ℕ) (x : ℕ) (h : x ∈ s) : x ∈ s ∪ t := by
 -- BOOK: end aesop
 
 -- BOOK: begin aesop-limit
--- aesop is not universal: it is weak at arithmetic, which is left
--- to the dedicated tactics
+-- The arithmetic structure suggests a specialized tactic.
 example (a b : ℤ) (h : a ≤ b) : a - 1 < b := by
   omega
 
--- ring settles it for certain
+-- This goal is a polynomial identity.
 example (x y : ℚ) : (x + y) ^ 2 - (x - y) ^ 2 = 4 * (x * y) := by
   ring
 -- BOOK: end aesop-limit

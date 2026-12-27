@@ -13,7 +13,7 @@ namespace Handbook.C17
 example (a : ℕ → ℝ) (hmono : Monotone a)
     (hbdd : BddAbove (Set.range a)) :
     ∃ L, Tendsto a atTop (𝓝 L) :=
-  ⟨_, tendsto_atTop_ciSup hmono hbdd⟩
+  ⟨⨆ n, a n, tendsto_atTop_ciSup hmono hbdd⟩
 -- BOOK: end complete-monotone
 
 -- BOOK: begin complete-bw

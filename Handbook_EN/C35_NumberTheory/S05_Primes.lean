@@ -32,4 +32,15 @@ example (n : ℕ) (hn : n ≠ 0) :
   (Nat.prod_factorization_pow_eq_self hn).symm
 -- BOOK: end prime-counting
 
+-- BOOK: begin primes-in-ap
+example (n : ℕ) : ∃ p > n, p.Prime ∧ p ≡ 3 [MOD 4] :=
+  Nat.forall_exists_prime_gt_and_modEq n (by decide) (by decide)
+
+example : ¬ ∃ p > 2, p.Prime ∧ p ≡ 2 [MOD 4] := by
+  rintro ⟨p, hp, hprime, hmod⟩
+  change p % 4 = 2 % 4 at hmod
+  have hodd : p % 2 = 1 := hprime.eq_two_or_odd.resolve_left hp.ne'
+  omega
+-- BOOK: end primes-in-ap
+
 end Handbook.C35

@@ -12,6 +12,16 @@ example : StrictMono (fun x : ℚ => 2 * x + 1) := by
   linarith
 -- BOOK: end mono-def
 
+-- BOOK: begin mono-constant
+example : Monotone (fun _ : ℚ => (7 : ℚ)) := by
+  intro a b _
+  exact le_rfl
+
+example : ¬ StrictMono (fun _ : ℚ => (7 : ℚ)) := by
+  intro h
+  exact (lt_irrefl (7 : ℚ)) (h (show (0 : ℚ) < 1 by norm_num))
+-- BOOK: end mono-constant
+
 -- BOOK: begin mono-inj
 -- A strictly monotone function is injective
 -- (the order forbids a collision of values)
@@ -28,7 +38,7 @@ example (f g : ℚ → ℚ) (hf : StrictMono f) (hg : StrictMono g) :
 -- BOOK: end mono-comp
 
 -- BOOK: begin fun-seq
--- A sequence is nothing but a function out of ℕ (Chapter 12 revisited)
+-- Chapter 12 treats a sequence as a function on ℕ.
 def seq (n : ℕ) : ℚ := n ^ 2
 
 #eval [seq 0, seq 1, seq 2, seq 3]    -- output: [0, 1, 4, 9]

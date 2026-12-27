@@ -60,4 +60,13 @@ example (a b : ℚ) : |a| - |b| ≤ |a - b| :=
   abs_sub_abs_le_abs_sub a b
 -- BOOK: end abs-rev-triangle
 
+-- BOOK: begin abs-both
+example (a b : ℚ) : |(|a| - |b|)| ≤ |a - b| := by
+  apply abs_sub_le_iff.mpr
+  constructor
+  · exact abs_sub_abs_le_abs_sub a b
+  · rw [abs_sub_comm a b]
+    exact abs_sub_abs_le_abs_sub b a
+-- BOOK: end abs-both
+
 end Handbook.C06

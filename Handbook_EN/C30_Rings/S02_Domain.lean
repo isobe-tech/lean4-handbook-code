@@ -1,12 +1,13 @@
 /- Chapter 30: Ring theory
-   30.3 Integral domains and factorization -/
+   30.2 and 30.7 Domains, factorization and the existence of maximal ideals -/
 import Mathlib
 
 namespace Handbook.C30
 
 -- BOOK: begin domain-zero-divisor
 -- ℤ/6 is not a domain: 2·3 = 0 while 2 ≠ 0 and 3 ≠ 0
-example : (2 : ZMod 6) * 3 = 0 := by decide
+example : (2 : ZMod 6) ≠ 0 ∧ (3 : ZMod 6) ≠ 0 ∧
+    (2 : ZMod 6) * 3 = 0 := by decide
 -- modulo a prime it becomes a field; the zero divisors disappear
 example (p : ℕ) [Fact p.Prime] : Field (ZMod p) := inferInstance
 -- BOOK: end domain-zero-divisor
@@ -19,18 +20,21 @@ example (R : Type) [CommRing R] [IsDomain R] (a b c : R)
 -- BOOK: end domain-cancel
 
 -- BOOK: begin irreducible-prime
--- Irreducible (not factorable further) and prime (dividing a product
--- divides a factor)
-#check @Irreducible
-#check @Prime
--- in a unique factorization domain the two coincide.
--- In a general ring an irreducible element need not be prime
-#check @UniqueFactorizationMonoid.irreducible_iff_prime
+example {R : Type} [CommRing R] [IsDomain R]
+    [UniqueFactorizationMonoid R] (p : R) (hp : Irreducible p) :
+    Prime p :=
+  UniqueFactorizationMonoid.irreducible_iff_prime.mp hp
 -- BOOK: end irreducible-prime
 
 -- BOOK: begin maximal-exists
--- A ring with unit always has a maximal ideal (by Zorn's lemma)
+-- A nonzero commutative ring with identity has a maximal ideal.
 #check @Ideal.exists_maximal
 -- BOOK: end maximal-exists
+
+-- BOOK: begin prime-irreducible
+example {R : Type} [CommRing R] [IsDomain R] (p : R)
+    (hp : Prime p) : Irreducible p :=
+  hp.irreducible
+-- BOOK: end prime-irreducible
 
 end Handbook.C30

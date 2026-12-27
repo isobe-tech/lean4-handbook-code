@@ -50,4 +50,19 @@ example : ∫ _x in (0 : ℝ)..1, (2 : ℝ) = 2 := by
   simp
 -- BOOK: end integral-interval
 
+-- BOOK: begin integral-bound
+open intervalIntegral in
+example {a b M : ℝ} (hab : a ≤ b) (f : ℝ → ℝ)
+    (hf : IntervalIntegrable f volume a b)
+    (h : ∀ x ∈ Set.Icc a b, |f x| ≤ M) :
+    |∫ x in a..b, f x| ≤ M * (b - a) := by
+  calc
+    _ ≤ ∫ x in a..b, |f x| :=
+      abs_integral_le_integral_abs hab
+    _ ≤ ∫ _ in a..b, M :=
+      integral_mono_on hab hf.abs intervalIntegrable_const h
+    _ = M * (b - a) := by
+      rw [intervalIntegral.integral_const, smul_eq_mul, mul_comm]
+-- BOOK: end integral-bound
+
 end Handbook.C33

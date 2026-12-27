@@ -10,7 +10,7 @@
 
 『Lean 4 数学ハンドブック』(日本語版・英語版)の正誤表です。
 
-現時点で報告された誤りはありません。
+日本語版については現時点で報告された誤りはありません。英語版の訂正は [English](#english) をご覧ください。
 
 誤りを見つけたら、このリポジトリの Issue で知らせてください。
 報告の際に、版(奥付の初版年月)・章節・ページ番号を添えていただけると
@@ -34,29 +34,29 @@ mathlib では宣言名が変わっていることがありますが、それは
 
 ## English
 
-Errata for *Lean 4 Mathematics Handbook*, both the English and the Japanese
-edition.
+### Corrections to the August 2026 release
 
-No mistakes have been reported so far.
+The following corrections are incorporated in the expanded English revision `EN-2026-12`. Chapter references work across printings. See the [revision guide](Handbook_EN/REVISION.md) for the two Lean environments and [the original snapshot](https://github.com/isobe-tech/lean4-handbook-code/tree/f80239ef4e6429be593b3448bbfbd7e744d7f461/Handbook_EN) for the earlier files.
 
-If you find one, please open an issue in this repository. Quoting the edition
-(the first-printing date on the colophon), the chapter and section, and the
-page number makes it much quicker to confirm. Please also say which edition,
-English or Japanese, you are reading.
+| Where to look | Correction |
+|---|---|
+| Chapters 3 and 44 | The English library target is `Handbook_EN`. Chapter 44 now includes the proof of `nicomachus_closed` in `C44_CaseStudy/S02_Explore.lean`. Evaluating several inputs does not establish the universal formula. |
+| Chapter 7 | The lower bound on x² − 2x is global. Its upper bound of 3 holds exactly for −1 ≤ x ≤ 3. The original interval [0, 3] is useful for the separate extremum problem. |
+| Chapter 8 | Monotonicity of the identity needs the order structure but no extra bound on either argument. |
+| Chapter 11 | Strict monotonicity gives injectivity. To show that every positive real number occurs as an exponential, use `Real.exp_log` with its positivity hypothesis. The other inverse law, `Real.log_exp`, holds for every real input. |
+| Chapter 13 | Independence is sufficient for the expectation of a product to factor when the expectations exist in the finite example. The reverse implication fails. |
+| Chapter 16 and later chapters | Some references say “Theorem” for a definition or example. In Chapter 16, for instance, 16.3 defines a family of sets and 16.5 gives a counterexample about images of intersections. Use the number and the heading at the destination. |
+| Chapters 18–20 | A punctured limit does not determine a value at the point. The uniform-continuity proof uses a finite cover by balls of half the chosen radii. Check the endpoint and continuity hypotheses for differentiation and integration. |
+| Chapter 21 | An ordered series can converge without being `Summable` in mathlib. The fallback value of `tsum` alone cannot establish convergence. |
+| Chapter 24 | At the origin, the directional derivative of x³/(x²+y²), extended by zero, in the direction (2, 0) is **2**. Failure of additivity shows why the directional derivatives do not define a total derivative. |
+| Chapters 25–27 | The existence and uniqueness hypotheses for differential equations are separate. Complex logarithms depend on the branch. Zero covariance alone does not establish independence. |
+| Chapters 29–31 | Both subgroups in an internal direct product must be normal. A localization can lose injectivity. The Galois correspondence requires hypotheses on the extension. |
+| Chapters 35, 39 and 40 | Updated theorem names and their hypotheses. The first release's descriptions of research projects and library coverage can be out of date. Check the pinned source for each result. |
+| Chapter 36, why one chart cannot cover a sphere | Removing a point from an open disk leaves it connected. The original disconnection argument fails. A global chart would give a continuous injection from the sphere into the plane. Borsuk–Ulam gives an antipodal pair with the same image, which rules out that injection. See Hatcher, *Algebraic Topology*, Theorem 1.10. |
+| Appendices B–D | Corrected declaration names and meanings, input shortcuts and diagnostic examples. Use `\integral` for ∫. The input abbreviation `\int` produces ℤ in the extension used in this revision. |
+| Tables, comparisons and indexes | Long comparisons now have room to continue across a page boundary. The three indexes have been rebuilt for the new pagination. |
 
-### Format
-
-Corrections are listed newest first, in this shape.
-
-| Edition | Page | Location | Printed | Should read |
-|---|---|---|---|---|
-
-### On the mathlib version
-
-The book is verified against Lean v4.32.0 and mathlib v4.32.0. Declaration
-names may differ in a newer mathlib, but that is not an error in the book and
-is not listed here. Appendix E explains how to carry the names across a
-version change.
+Please include the revision, chapter and section in any issue. For a code example, add the file path, a minimal reproduction and the output of `lean --version`.
 
 ---
 

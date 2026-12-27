@@ -22,6 +22,14 @@ def allZero (n : ℕ) : Tuple n := fun _ => 0
 #check allZero 5  -- allZero 5 : Tuple 5 (the type has changed)
 -- BOOK: end univ-dependent
 
+-- BOOK: begin univ-index
+def fourth : Fin 5 := ⟨3, by decide⟩
+
+#eval allZero 5 fourth
+example : ¬ (3 : ℕ) < 3 := by decide
+example (i : Fin 3) : i.val < 3 := i.isLt
+-- BOOK: end univ-index
+
 -- BOOK: begin univ-poly
 -- Universe polymorphism: a definition that works at any level carries a
 -- universe variable u

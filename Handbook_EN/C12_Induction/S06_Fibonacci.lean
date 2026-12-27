@@ -14,7 +14,7 @@ def fib : ℕ → ℕ
 #eval (List.range 8).map fib  -- Output: [0, 1, 1, 2, 3, 5, 8, 13]
 -- BOOK: end fib-def
 
--- The gradation expression itself is from the definition rfl Contact Us
+-- The recurrence follows by definitional equality.
 theorem fib_add_two (n : ℕ) :
     fib (n + 2) = fib n + fib (n + 1) := rfl
 

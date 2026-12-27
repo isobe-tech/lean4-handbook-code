@@ -1,5 +1,5 @@
 /- Chapter 10: Trigonometric functions
-   10.4 Periodicity and parity -/
+   10.7 Periodicity and parity -/
 import Mathlib
 
 open Real

@@ -40,4 +40,13 @@ example (f : ℝ → ℝ) (hf : Continuous f) : Measurable f :=
   hf.measurable
 -- BOOK: end measurable-fun
 
+-- BOOK: begin measure-all-sets
+example (s : Set ℝ) :
+    letI : MeasurableSpace ℝ := ⊤
+    MeasurableSet s ∧ Measure.count s = s.encard := by
+  let _ : MeasurableSpace ℝ := ⊤
+  have hs : MeasurableSet s := trivial
+  exact ⟨hs, Measure.count_apply hs⟩
+-- BOOK: end measure-all-sets
+
 end Handbook.C33

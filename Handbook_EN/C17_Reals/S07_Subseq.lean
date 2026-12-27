@@ -44,4 +44,11 @@ example (a : ℕ → ℝ) (L : ℝ) (h : Tendsto a atTop (𝓝 L)) :
 #check @cauchySeq_of_le_geometric
 -- BOOK: end subseq-geometric
 
+-- BOOK: begin subseq-abs-bdd
+example (a : ℕ → ℝ) (L : ℝ) (h : Tendsto a atTop (𝓝 L)) :
+    ∃ M : ℝ, ∀ n, |a n| ≤ M := by
+  obtain ⟨M, hM⟩ := h.abs.bddAbove_range
+  exact ⟨M, fun n => hM ⟨n, rfl⟩⟩
+-- BOOK: end subseq-abs-bdd
+
 end Handbook.C17

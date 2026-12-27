@@ -13,9 +13,14 @@ namespace Handbook.C23
 -- BOOK: end charpoly
 
 -- BOOK: begin eigen-root
--- An eigenvalue is a root of the characteristic polynomial.
--- Finding eigenvalues becomes finding roots of a polynomial.
+-- The shorter name concerns the minimal polynomial.
 #check @Module.End.hasEigenvalue_iff_isRoot
+#check @Module.End.hasEigenvalue_iff_isRoot_charpoly
+
+example {K V : Type} [Field K] [AddCommGroup V] [Module K V]
+    [Module.Finite K V] (T : Module.End K V) (μ : K) :
+    T.HasEigenvalue μ ↔ T.charpoly.IsRoot μ :=
+  T.hasEigenvalue_iff_isRoot_charpoly μ
 -- BOOK: end eigen-root
 
 -- BOOK: begin cayley-hamilton
@@ -41,5 +46,13 @@ example {n : ℕ} (M N : Matrix (Fin n) (Fin n) ℚ) :
 #check @Matrix.IsHermitian
 #check @Matrix.IsHermitian.spectral_theorem
 -- BOOK: end spectral
+
+-- BOOK: begin principal-axes
+example (x y : ℝ) :
+    2*x^2 + 2*x*y + 2*y^2 =
+      3*((x+y) / Real.sqrt 2)^2 + ((x-y) / Real.sqrt 2)^2 := by
+  rw [div_pow, div_pow, Real.sq_sqrt (by norm_num)]
+  ring
+-- BOOK: end principal-axes
 
 end Handbook.C23

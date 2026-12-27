@@ -30,11 +30,13 @@ example (f : ℝ × ℝ → ℝ) (f' : ℝ × ℝ →L[ℝ] ℝ) (t : ℝ)
 example (f : ℝ × ℝ → ℝ) (f' g' : ℝ × ℝ →L[ℝ] ℝ) (x : ℝ × ℝ)
     (h1 : HasFDerivAt f f' x) (h2 : HasFDerivAt f g' x) : f' = g' :=
   h1.unique h2
+-- BOOK: end chain-unique
 
--- having a total derivative implies continuity
+-- BOOK: begin chain-continuous
+-- Having a total derivative implies continuity
 example (f : ℝ × ℝ → ℝ) (f' : ℝ × ℝ →L[ℝ] ℝ) (x : ℝ × ℝ)
     (h : HasFDerivAt f f' x) : ContinuousAt f x :=
   h.continuousAt
--- BOOK: end chain-unique
+-- BOOK: end chain-continuous
 
 end Handbook.C24

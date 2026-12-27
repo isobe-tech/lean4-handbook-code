@@ -43,4 +43,21 @@ example {V : Type} [AddCommGroup V] [Module ℝ V]
   h.apply_eq_smul
 -- BOOK: end eigen-def
 
+-- BOOK: begin det-singular
+example {n : Type} [Fintype n] [DecidableEq n]
+    (A : Matrix n n ℝ) (h : A.det = 0) : ¬ IsUnit A := by
+  intro ha
+  exact (A.isUnit_iff_isUnit_det.mp ha).ne_zero h
+-- BOOK: end det-singular
+
+-- BOOK: begin det-coefficients
+example : ¬ IsUnit (!![2, 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℤ) := by
+  rw [Matrix.isUnit_iff_isUnit_det, Matrix.det_fin_two_of]
+  norm_num [Int.isUnit_iff]
+
+example : IsUnit (!![2, 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℚ) := by
+  rw [Matrix.isUnit_iff_isUnit_det, Matrix.det_fin_two_of]
+  norm_num
+-- BOOK: end det-coefficients
+
 end Handbook.C23

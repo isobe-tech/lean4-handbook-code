@@ -1,5 +1,5 @@
 /- Chapter 20: Integration
-   20.1 The definite integral -/
+   20.2 Computing definite integrals -/
 import Mathlib
 
 open intervalIntegral MeasureTheory

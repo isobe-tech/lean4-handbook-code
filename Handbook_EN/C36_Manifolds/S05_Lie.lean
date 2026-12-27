@@ -4,6 +4,7 @@ import Mathlib
 namespace Handbook.C36
 
 open Manifold
+open scoped ContDiff
 
 -- BOOK: begin lie-group
 -- A Lie group: a manifold whose group operations are smooth,
@@ -11,7 +12,7 @@ open Manifold
 #check @LieGroup
 
 -- ℝ is a Lie group under addition
-example : LieAddGroup (modelWithCornersSelf ℝ ℝ) ⊤ ℝ := by
+example : LieAddGroup (modelWithCornersSelf ℝ ℝ) ∞ ℝ := by
   infer_instance
 -- BOOK: end lie-group
 
@@ -27,7 +28,7 @@ noncomputable example :
 
 -- and it is a Lie group under multiplication
 example : LieGroup
-    (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 1))) ⊤ Circle := by
+    (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 1))) ∞ Circle := by
   infer_instance
 -- BOOK: end lie-circle
 

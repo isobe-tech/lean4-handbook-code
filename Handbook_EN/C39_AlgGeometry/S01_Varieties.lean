@@ -28,4 +28,30 @@ example :
   simp
 -- BOOK: end mvpolynomial
 
+-- BOOK: begin same-locus
+example {K : Type} [Field K] :
+    {x : K | x ^ 2 = 0} = {x : K | x = 0} := by
+  ext x
+  simp
+
+open Polynomial in
+example {K : Type} [Field K] :
+    Ideal.span ({(X : K[X]) ^ 2} : Set K[X]) ≠ Ideal.span {X} := by
+  intro h
+  have hm : (X : K[X]) ∈ Ideal.span ({(X : K[X]) ^ 2} : Set K[X]) := by
+    rw [h]
+    exact Ideal.subset_span (Set.mem_singleton _)
+  have hd : (X : K[X]) * X ∣ X * 1 := by
+    rw [pow_two] at hm
+    rw [mul_one]
+    exact Ideal.mem_span_singleton.mp hm
+  have h1 : (X : K[X]) ∣ 1 := (mul_dvd_mul_iff_left X_ne_zero).mp hd
+  exact not_isUnit_X (isUnit_of_dvd_one h1)
+-- BOOK: end same-locus
+
+-- BOOK: begin nilpotent-test
+example : (2 : ZMod 4) ^ 2 = 0 ∧ (2 : ZMod 4) ≠ 0 := by
+  decide
+-- BOOK: end nilpotent-test
+
 end Handbook.C39

@@ -4,7 +4,7 @@ import Mathlib
 namespace Handbook.C34
 
 -- BOOK: begin spectrum-def
--- The spectrum: the set of μ for which a − μ is not invertible,
+-- The spectrum: the set of μ for which μ − a is not invertible,
 -- the generalization of eigenvalues
 example (A : Type) [NormedRing A] [NormedAlgebra ℂ A] (a : A) :
     spectrum ℂ a = {μ : ℂ | ¬IsUnit (algebraMap ℂ A μ - a)} :=
@@ -12,7 +12,7 @@ example (A : Type) [NormedRing A] [NormedAlgebra ℂ A] (a : A) :
 -- BOOK: end spectrum-def
 
 -- BOOK: begin spectrum-nonempty
--- Over a complex Banach algebra the spectrum is always non-empty
+-- The spectrum is nonempty in a nontrivial complex Banach algebra.
 example (A : Type) [NormedRing A] [NormedAlgebra ℂ A]
     [CompleteSpace A] [Nontrivial A] (a : A) :
     (spectrum ℂ a).Nonempty :=

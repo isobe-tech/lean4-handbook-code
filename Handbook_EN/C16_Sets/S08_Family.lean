@@ -18,11 +18,12 @@ example (A : ℕ → Set ℕ) (i : ℕ) : A i ⊆ ⋃ j, A j :=
 -- infinite families
 example (A : ℕ → Set ℕ) : (⋃ i, A i)ᶜ = ⋂ i, (A i)ᶜ :=
   Set.compl_iUnion A
-
--- The intersection is contained in each component (the direction is
--- opposite to unions)
-#check @Set.iInter_subset
 -- BOOK: end family-demorgan
+
+-- BOOK: begin family-component
+-- An intersection is contained in each of its components.
+#check @Set.iInter_subset
+-- BOOK: end family-component
 
 -- BOOK: begin family-distrib
 -- Distributivity: interchange the order of union and intersection

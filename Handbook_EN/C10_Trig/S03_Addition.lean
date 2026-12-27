@@ -80,4 +80,26 @@ example (x : ℝ) : Real.sin (x + 2 * Real.pi) = Real.sin x :=
 example (x : ℝ) : Real.cos (-x) = Real.cos x := Real.cos_neg x
 -- BOOK: end trig-exercises
 
+-- BOOK: begin trig-tan-add
+open Real in
+example {x y : ℝ}
+    (h : ((∀ k : ℤ, x ≠ (2 * (k : ℝ) + 1) * π / 2) ∧
+          (∀ k : ℤ, y ≠ (2 * (k : ℝ) + 1) * π / 2)) ∨
+         ((∃ k : ℤ, x = (2 * (k : ℝ) + 1) * π / 2) ∧
+          (∃ k : ℤ, y = (2 * (k : ℝ) + 1) * π / 2))) :
+    tan (x + y) = (tan x + tan y) / (1 - tan x * tan y) :=
+  Real.tan_add h
+-- BOOK: end trig-tan-add
+
+-- BOOK: begin trig-tan-counter
+open Real in
+example :
+    tan (π / 2 + π / 4) ≠
+      (tan (π / 2) + tan (π / 4)) /
+        (1 - tan (π / 2) * tan (π / 4)) := by
+  rw [show π / 2 + π / 4 = π - π / 4 by ring, tan_pi_sub,
+    tan_pi_div_two, tan_pi_div_four]
+  norm_num
+-- BOOK: end trig-tan-counter
+
 end Handbook.C10

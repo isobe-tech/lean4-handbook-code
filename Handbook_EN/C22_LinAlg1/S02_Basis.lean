@@ -1,5 +1,5 @@
 /- Chapter 22: Linear algebra I
-   22.3 Bases and dimension -/
+   22.5 Bases and dimension -/
 import Mathlib
 
 namespace Handbook.C22

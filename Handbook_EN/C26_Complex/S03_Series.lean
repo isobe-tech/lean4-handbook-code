@@ -26,14 +26,21 @@ example : Function.Periodic exp (2 * Real.pi * I) :=
 -- BOOK: end exp-nonzero
 
 -- BOOK: begin log-branch
--- The logarithm is defined by the principal branch, with the
--- argument restricted to (−π, π]
+-- Principal values use arguments in (−π, π].
 #check @Complex.log
 #check @Complex.arg_mem_Ioc
 
--- for z ≠ 0, exp and log are inverse
+-- Exponentiating the principal value recovers z for z ≠ 0.
 example (z : ℂ) (hz : z ≠ 0) : exp (log z) = z :=
   Complex.exp_log hz
 -- BOOK: end log-branch
+
+-- BOOK: begin log-product
+example : log ((-1 : ℂ) * (-1)) ≠ log (-1) + log (-1) := by
+  intro h
+  have hi := congrArg Complex.im h
+  simp [Complex.log_neg_one] at hi
+  linarith [Real.pi_pos]
+-- BOOK: end log-product
 
 end Handbook.C26

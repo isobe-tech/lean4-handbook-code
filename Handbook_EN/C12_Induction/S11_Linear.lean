@@ -1,5 +1,5 @@
 /- Chapter 12: Sequences and mathematical induction
-   12.7 Three-term recurrences and the characteristic equation -/
+   12.8 Three-term recurrences and the characteristic equation -/
 import Mathlib
 
 namespace Handbook.C12

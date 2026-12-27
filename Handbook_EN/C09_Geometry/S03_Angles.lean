@@ -1,5 +1,5 @@
 /- Chapter 9: Plane figures and elementary geometry
-   9.1 Angles / 9.5 The angle sum of a triangle -/
+   9.1 Angles / 9.4 The angle sum of a triangle -/
 import Mathlib
 
 namespace Handbook.C09
@@ -31,5 +31,12 @@ example (a b c : EuclideanSpace ℝ (Fin 2)) (h : b ≠ a) :
     ∠ a b c + ∠ b c a + ∠ c a b = π :=
   EuclideanGeometry.angle_add_angle_add_angle_eq_pi c h
 -- BOOK: end geo-angle-sum
+
+-- BOOK: begin geo-collapsed
+example (a : EuclideanSpace ℝ (Fin 2)) :
+    ∠ a a a + ∠ a a a + ∠ a a a ≠ π := by
+  rw [angle_self_left]
+  linarith [Real.pi_pos]
+-- BOOK: end geo-collapsed
 
 end Handbook.C09

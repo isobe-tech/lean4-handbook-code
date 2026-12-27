@@ -11,8 +11,7 @@ example : volume (Set.Icc (0 : ℝ) 3) = 3 := by
   rw [Real.volume_Icc]
   norm_num
 
--- A finite set has measure zero (a precise form of “points have no
--- length”).
+-- Lebesgue measure assigns zero to finite sets.
 example : volume ({1, 2, 3} : Set ℝ) = 0 :=
   (Set.toFinite _).measure_zero volume
 -- BOOK: end measure-def
@@ -63,5 +62,15 @@ example (a b : ℝ) : volume (Set.Icc a b) = ENNReal.ofReal (b - a) :=
 example (a b : ℝ) : volume (Set.Ioo a b) = ENNReal.ofReal (b - a) :=
   Real.volume_Ioo
 -- BOOK: end volume-interval
+
+-- BOOK: begin dirac-vs-volume
+example : volume ({0} : Set ℝ) = 0 := by simp
+
+example : Measure.dirac (0 : ℝ) ({0} : Set ℝ) = 1 := by simp
+
+example (s : Set ℝ) (hs : s.Finite) (μ : Measure ℝ)
+    [NullSingletonClass μ] : μ s = 0 :=
+  hs.measure_zero μ
+-- BOOK: end dirac-vs-volume
 
 end Handbook.C33

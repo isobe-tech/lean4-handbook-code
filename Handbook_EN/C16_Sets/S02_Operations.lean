@@ -26,12 +26,14 @@ example (A B : Set ℕ) : A ∩ B ⊆ A ∪ B := by
 -- Equality of sets is inclusion in both directions (extensionality)
 example (A B : Set ℕ) (h1 : A ⊆ B) (h2 : B ⊆ A) : A = B :=
   Subset.antisymm h1 h2
+-- BOOK: end set-antisymm
 
--- The standard form: take an element and prove membership
+-- BOOK: begin set-trans
+-- For transitivity, pass an element through the middle inclusion.
 example (A B C : Set ℕ) (h1 : A ⊆ B) (h2 : B ⊆ C) : A ⊆ C := by
   intro x hx
   exact h2 (h1 hx)
--- BOOK: end set-antisymm
+-- BOOK: end set-trans
 
 -- BOOK: begin set-distrib
 -- Distributivity: ext takes an element; the rest reduces to the logic

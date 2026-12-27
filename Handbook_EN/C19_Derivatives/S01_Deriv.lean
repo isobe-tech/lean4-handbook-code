@@ -22,14 +22,16 @@ example (f g : ℝ → ℝ) (x : ℝ)
     deriv (fun y => f y * g y) x
       = deriv f x * g x + f x * deriv g x :=
   deriv_mul hf hg
+-- BOOK: end deriv-rules
 
+-- BOOK: begin deriv-chain
 -- Chain rule (derivative of a composition)
 example (f g : ℝ → ℝ) (x : ℝ)
     (hg : DifferentiableAt ℝ g x)
     (hf : DifferentiableAt ℝ f (g x)) :
     deriv (f ∘ g) x = deriv f (g x) * deriv g x :=
   deriv_comp x hf hg
--- BOOK: end deriv-rules
+-- BOOK: end deriv-chain
 
 -- BOOK: begin deriv-basic
 -- Basic derivative formulas (constant, identity, power)

@@ -79,4 +79,24 @@ example (x : EuclideanSpace ℝ (Fin 2)) :
   norm_num
 -- BOOK: end vectors-exercises
 
+-- BOOK: begin vec-orientation
+example :
+    (!![2, 5; 3, 1] : Matrix (Fin 2) (Fin 2) ℤ).det = -13 := by
+  rw [Matrix.det_fin_two_of]
+  norm_num
+
+example :
+    (![3, 1, 0] : Fin 3 → ℤ) ⨯₃ ![2, 5, 0] = ![0, 0, 13] := by
+  decide
+-- BOOK: end vec-orientation
+
+-- BOOK: begin vec-work
+example : (![3, 4] : Fin 2 → ℚ) ⬝ᵥ ![2, 0] = 6 := by
+  norm_num [dotProduct, Fin.sum_univ_two]
+
+example (t : ℚ) :
+    (![3, t] : Fin 2 → ℚ) ⬝ᵥ ![2, 0] = 6 := by
+  norm_num [dotProduct, Fin.sum_univ_two]
+-- BOOK: end vec-work
+
 end Handbook.C15

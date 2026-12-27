@@ -30,7 +30,7 @@ example (P : Prop) (hp : P) : ¬¬P :=
 -- BOOK: end conn-not
 
 -- BOOK: begin conn-demorgan
--- Example: prove one direction of De Morgan's law using parts only
+-- Prove both directions of De Morgan's law.
 example (P Q : Prop) : ¬(P ∨ Q) ↔ ¬P ∧ ¬Q := by
   constructor
   · intro h

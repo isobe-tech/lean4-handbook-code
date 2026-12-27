@@ -27,4 +27,14 @@ example : Nonempty (ℚ ≃ ℕ) := ⟨Denumerable.eqv ℚ⟩
 example : Nonempty (ℕ × ℕ ≃ ℕ) := ⟨Denumerable.eqv (ℕ × ℕ)⟩
 -- BOOK: end countable-more
 
+-- BOOK: begin cantor-diagonal
+example (f : ℕ → Set ℕ) : ¬ Function.Surjective f := by
+  intro h
+  let D := {n | n ∉ f n}
+  obtain ⟨m, hm⟩ := h D
+  have he : m ∈ f m ↔ m ∉ f m := Set.ext_iff.mp hm m
+  have hn : m ∉ f m := fun hx => he.mp hx hx
+  exact hn (he.mpr hn)
+-- BOOK: end cantor-diagonal
+
 end Handbook.C16

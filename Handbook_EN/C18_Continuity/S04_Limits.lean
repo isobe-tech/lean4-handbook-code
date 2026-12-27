@@ -39,8 +39,7 @@ example (f : ℝ → ℝ) (a L : ℝ) (h : Tendsto f (𝓝 a) (𝓝 L)) :
 -- BOOK: end flimit-alg
 
 -- BOOK: begin onesided
--- A one-sided limit is continuity with the domain restricted to Ioi a
--- (the right side)
+-- Right continuity fixes the target at f a.
 example (f : ℝ → ℝ) (a : ℝ) :
     ContinuousWithinAt f (Set.Ioi a) a ↔
       ContinuousWithinAt f (Set.Ici a) a :=
@@ -57,5 +56,38 @@ example (f : ℝ → ℝ) (h : Continuous f) : SeqContinuous f :=
 -- for testing
 #check @Filter.tendsto_iff_seq_tendsto
 -- BOOK: end seq-cont
+
+-- BOOK: begin flimit-add
+example (f g : ℝ → ℝ) (a L M : ℝ)
+    (hf : Tendsto f (𝓝[≠] a) (𝓝 L))
+    (hg : Tendsto g (𝓝[≠] a) (𝓝 M)) :
+    Tendsto (fun x => f x + g x) (𝓝[≠] a) (𝓝 (L + M)) :=
+  hf.add hg
+-- BOOK: end flimit-add
+
+-- BOOK: begin endpoint-test
+noncomputable def spike (x : ℝ) : ℝ := if x = 0 then 5 else 1
+
+example : Tendsto spike (𝓝[Set.Ioi 0] 0) (𝓝 1) := by
+  apply tendsto_const_nhds.congr'
+  filter_upwards [eventually_mem_nhdsWithin] with x hx
+  have hn : x ≠ 0 := ne_of_gt hx
+  simp [spike, hn]
+
+example : ¬ Tendsto spike (𝓝[Set.Ici 0] 0) (𝓝 1) := by
+  intro h
+  have hpre := h (Iio_mem_nhds (show (1 : ℝ) < 2 by norm_num))
+  have bad : spike 0 < 2 :=
+    mem_of_mem_nhdsWithin (t := spike ⁻¹' Set.Iio 2)
+      Set.self_mem_Ici hpre
+  norm_num [spike] at bad
+-- BOOK: end endpoint-test
+
+-- BOOK: begin seq-at
+example (f : ℝ → ℝ) (a : ℝ) (u : ℕ → ℝ)
+    (hf : ContinuousAt f a) (hu : Tendsto u atTop (𝓝 a)) :
+    Tendsto (f ∘ u) atTop (𝓝 (f a)) :=
+  hf.tendsto.comp hu
+-- BOOK: end seq-at
 
 end Handbook.C18

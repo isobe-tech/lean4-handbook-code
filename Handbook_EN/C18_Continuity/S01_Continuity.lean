@@ -42,4 +42,11 @@ example (f : ℝ → ℝ) (a : ℝ) (hf : ContinuousAt f a) :
   hf.tendsto
 -- BOOK: end cont-limit
 
+-- BOOK: begin cont-comp-at
+example (f g : ℝ → ℝ) (c : ℝ)
+    (hf : ContinuousAt f c) (hg : ContinuousAt g (f c)) :
+    ContinuousAt (g ∘ f) c :=
+  hg.comp hf
+-- BOOK: end cont-comp-at
+
 end Handbook.C18

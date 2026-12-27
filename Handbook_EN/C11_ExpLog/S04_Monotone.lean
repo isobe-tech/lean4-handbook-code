@@ -46,4 +46,9 @@ example (x : ℝ) (hx : 1 < x) : 0 < Real.log x :=
   Real.log_pos hx
 -- BOOK: end log-solve
 
+-- BOOK: begin digit-bounds
+example : 10 ^ 30 ≤ (2 : ℕ) ^ 100 ∧ (2 : ℕ) ^ 100 < 10 ^ 31 := by
+  norm_num
+-- BOOK: end digit-bounds
+
 end Handbook.C11

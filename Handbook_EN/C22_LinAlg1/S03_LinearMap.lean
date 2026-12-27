@@ -1,5 +1,6 @@
 /- Chapter 22: Linear algebra I
-   22.4 Linear maps, kernel and image -/
+   22.6 Linear maps, kernel and image
+   22.8 The rank-nullity theorem -/
 import Mathlib
 
 namespace Handbook.C22
@@ -28,5 +29,14 @@ example (f : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ)) :
   rw [LinearMap.finrank_range_add_finrank_ker]
   simp
 -- BOOK: end rank-nullity
+
+-- BOOK: begin kernel-room
+example (f : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ)) :
+    LinearMap.ker f ≠ ⊥ := by
+  intro hk
+  have hi : Function.Injective f := LinearMap.ker_eq_bot.mp hk
+  have h := LinearMap.finrank_le_finrank_of_injective hi
+  simp at h
+-- BOOK: end kernel-room
 
 end Handbook.C22

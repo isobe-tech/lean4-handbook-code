@@ -1,5 +1,5 @@
 /- Chapter 20: Integration
-   20.5 Substitution and improper integrals -/
+   20.4--20.5 Substitution and improper integrals -/
 import Mathlib
 
 open intervalIntegral MeasureTheory
@@ -33,5 +33,16 @@ example {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
 #check @MeasureTheory.IntegrableOn
 #check @IntervalIntegrable
 -- BOOK: end integrable-on
+
+-- BOOK: begin subst-exp
+example : (∫ x in (0 : ℝ)..1, 2*x * Real.exp (x^2)) =
+    Real.exp 1 - 1 := by
+  have h := integral_deriv_smul_comp
+    (a := 0) (b := 1) (f := fun x : ℝ => x^2)
+    (f' := fun x => 2*x)
+    (fun x _ => by simpa using (hasDerivAt_pow 2 x))
+    (by fun_prop) Real.continuous_exp
+  simpa [Function.comp_def, smul_eq_mul, integral_exp] using h
+-- BOOK: end subst-exp
 
 end Handbook.C20

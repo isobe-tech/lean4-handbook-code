@@ -29,7 +29,7 @@ example (α : Type) [MeasurableSpace α] (μ : Measure α)
 -- BOOK: end dominated-conv
 
 -- BOOK: begin fatou
--- Fatou's lemma: a one-sided inequality that needs no hypotheses
+-- Fatou needs measurable terms. ENNReal supplies nonnegativity.
 example (α : Type) [MeasurableSpace α] (μ : Measure α)
     (f : ℕ → α → ENNReal) (hm : ∀ n, Measurable (f n)) :
     ∫⁻ a, liminf (fun n => f n a) atTop ∂μ

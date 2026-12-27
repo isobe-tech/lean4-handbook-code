@@ -1,10 +1,14 @@
--- Root of the Handbook_EN library (the English edition).
--- Add an import here when a chapter file is added.
-
+-- English companion. Generated from the complete file list.
+import Handbook_EN.Afterword.Frontiers
+import Handbook_EN.Afterword.Shear
+import Handbook_EN.Afterword.TensorGeometry
 import Handbook_EN.AppA_Tactics.A01_Basic
 import Handbook_EN.AppA_Tactics.A02_Arith
 import Handbook_EN.AppA_Tactics.A03_Struct
 import Handbook_EN.AppA_Tactics.A04_More
+import Handbook_EN.AppB_Dictionary.B01_Lookup
+import Handbook_EN.AppC_Symbols.C01_Input
+import Handbook_EN.AppD_Troubleshooting.D01_Diagnostics
 import Handbook_EN.C02_Tour.S01_Tour
 import Handbook_EN.C03_Setup.S01_FirstProof
 import Handbook_EN.C04_Language.S01_Eval
@@ -219,3 +223,47 @@ import Handbook_EN.C42_Meta.S04_Syntax
 import Handbook_EN.C42_Meta.S05_Tactics
 import Handbook_EN.C44_CaseStudy.S01_Nicomachus
 import Handbook_EN.C44_CaseStudy.S02_Explore
+import Handbook_EN.Workshop.W01
+import Handbook_EN.Workshop.W02
+import Handbook_EN.Workshop.W03
+import Handbook_EN.Workshop.W04
+import Handbook_EN.Workshop.W05
+import Handbook_EN.Workshop.W06
+import Handbook_EN.Workshop.W07
+import Handbook_EN.Workshop.W08
+import Handbook_EN.Workshop.W09
+import Handbook_EN.Workshop.W10
+import Handbook_EN.Workshop.W11
+import Handbook_EN.Workshop.W12
+import Handbook_EN.Workshop.W13
+import Handbook_EN.Workshop.W14
+import Handbook_EN.Workshop.W15
+import Handbook_EN.Workshop.W16
+import Handbook_EN.Workshop.W17
+import Handbook_EN.Workshop.W18
+import Handbook_EN.Workshop.W19
+import Handbook_EN.Workshop.W20
+import Handbook_EN.Workshop.W21
+import Handbook_EN.Workshop.W22
+import Handbook_EN.Workshop.W23
+import Handbook_EN.Workshop.W24
+import Handbook_EN.Workshop.W25
+import Handbook_EN.Workshop.W26
+import Handbook_EN.Workshop.W27
+import Handbook_EN.Workshop.W28
+import Handbook_EN.Workshop.W29
+import Handbook_EN.Workshop.W30
+import Handbook_EN.Workshop.W31
+import Handbook_EN.Workshop.W32
+import Handbook_EN.Workshop.W33
+import Handbook_EN.Workshop.W34
+import Handbook_EN.Workshop.W35
+import Handbook_EN.Workshop.W36
+import Handbook_EN.Workshop.W37
+import Handbook_EN.Workshop.W38
+import Handbook_EN.Workshop.W39
+import Handbook_EN.Workshop.W40
+import Handbook_EN.Workshop.W41
+import Handbook_EN.Workshop.W42
+import Handbook_EN.Workshop.W43
+import Handbook_EN.Workshop.W44

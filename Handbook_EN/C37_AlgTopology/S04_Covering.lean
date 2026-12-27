@@ -14,7 +14,7 @@ example (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y]
 -- BOOK: end covering
 
 -- BOOK: begin covering-continuous
--- The covering map is continuous (included in the definition)
+-- Evenly covered neighborhoods give continuity.
 example (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y]
     (f : X → Y) (hf : IsCoveringMap f) : Continuous f :=
   hf.continuous
@@ -28,5 +28,12 @@ example (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y]
 -- a chain complex
 #check @HomologicalComplex
 -- BOOK: end homology
+
+-- BOOK: begin singular-homology
+#check @AlgebraicTopology.singularHomologyFunctor
+#check @TopCat.Homotopy.congr_homologyMap_singularChainComplexFunctor
+open AlgebraicTopology in
+#check @isZero_singularHomologyFunctor_of_totallyDisconnectedSpace
+-- BOOK: end singular-homology
 
 end Handbook.C37

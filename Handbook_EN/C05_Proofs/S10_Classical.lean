@@ -64,8 +64,22 @@ example {α : Type} (P : α → Prop) :
 theorem em_used (P : Prop) : P ∨ ¬P := Classical.em P
 
 #print axioms em_used
--- output: 'Handbook.C05.em_used' depends on axioms:
---         [Classical.choice, ...]
+#print axioms Classical.em
+-- Both depend on [propext, Classical.choice, Quot.sound].
 -- BOOK: end classical-axioms
+
+-- BOOK: begin classical-compare
+theorem noConflict (P : Prop) : ¬ (P ∧ ¬ P) :=
+  fun h => h.2 h.1
+
+theorem noConflictByCases (P : Prop) : ¬ (P ∧ ¬ P) := by
+  intro h
+  rcases Classical.em P with hp | hn
+  · exact h.2 hp
+  · exact hn h.1
+
+#print axioms noConflict
+#print axioms noConflictByCases
+-- BOOK: end classical-compare
 
 end Handbook.C05

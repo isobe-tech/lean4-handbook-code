@@ -4,6 +4,7 @@ import Mathlib
 namespace Handbook.C36
 
 open Manifold
+open scoped ContDiff
 
 -- BOOK: begin model-with-corners
 -- ModelWithCorners: pairs a model space with the region within it where
@@ -27,7 +28,7 @@ noncomputable example (n : ℕ) :
 #check @IsManifold
 
 -- ℝ with the self model is a C^∞ manifold
-example : IsManifold (modelWithCornersSelf ℝ ℝ) ⊤ ℝ := by
+example : IsManifold (modelWithCornersSelf ℝ ℝ) ∞ ℝ := by
   infer_instance
 -- BOOK: end is-manifold
 

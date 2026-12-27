@@ -19,8 +19,8 @@ example (f : ℝ → ℝ) (a : ℝ) (h : IsLocalMin f a) :
 -- BOOK: end rolle-search
 
 -- BOOK: begin inv-deriv
--- Derivative of an inverse. log is the inverse of exp, and (log)' x =
--- 1/x
+-- On positive inputs, log is inverse to exp. The derivative
+-- formula in mathlib also holds for negative inputs.
 example (x : ℝ) (hx : x ≠ 0) : HasDerivAt Real.log x⁻¹ x :=
   Real.hasDerivAt_log hx
 
@@ -49,5 +49,14 @@ example : StrictConvexOn ℝ Set.univ (fun x : ℝ => x ^ 2) := by
 -- itself C^∞
 #check @contDiff_infty_iff_deriv
 -- BOOK: end contdiff-inf
+
+-- BOOK: begin inverse-at
+open Filter Topology in
+example (f g : ℝ → ℝ) (a d : ℝ) (hg : ContinuousAt g a)
+    (hf : HasDerivAt f d (g a)) (hd : d ≠ 0)
+    (hfg : ∀ᶠ y in 𝓝 a, f (g y) = y) :
+    HasDerivAt g d⁻¹ a :=
+  hf.of_local_left_inverse hg hd hfg
+-- BOOK: end inverse-at
 
 end Handbook.C19

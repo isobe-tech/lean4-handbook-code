@@ -1,5 +1,5 @@
 /- Chapter 10: Trigonometric functions
-   10.1 Radians and the definitions -/
+   10.2 Radians and 10.3 Definitions -/
 import Mathlib
 
 open Real
@@ -7,7 +7,8 @@ open Real
 namespace Handbook.C10
 
 -- BOOK: begin trig-pi
--- π itself is defined as a real constant
+#check Real.exists_cos_eq_zero
+#print Real.pi
 #check π                -- Real.pi : ℝ
 #check Real.pi_pos      -- 0 < π
 -- BOOK: end trig-pi
@@ -28,12 +29,15 @@ example : Real.sin (π / 6) = 1 / 2 := Real.sin_pi_div_six
 -- BOOK: end trig-values
 
 -- BOOK: begin trig-tan
--- tan is defined as the ratio of sin to cos
+-- The ratio formula holds for all real inputs in Lean.
 example (x : ℝ) : Real.tan x = Real.sin x / Real.cos x :=
   Real.tan_eq_sin_div_cos x
 
 -- a slope of 45° is 1
 example : Real.tan (π / 4) = 1 := Real.tan_pi_div_four
+
+example : Real.tan (π / 2) = 0 := by
+  rw [Real.tan_eq_sin_div_cos, Real.cos_pi_div_two, div_zero]
 -- BOOK: end trig-tan
 
 end Handbook.C10

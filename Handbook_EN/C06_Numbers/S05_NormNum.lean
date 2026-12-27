@@ -22,7 +22,7 @@ example : Nat.Prime 2027 := by norm_num
 -- BOOK: end nn-basic
 
 -- BOOK: begin nn-decide
--- For a small divisibility claim, decide's exhaustive check will do
+-- decide evaluates a divisibility test for these numerals.
 example : 3 ∣ 111 := by decide
 example : ¬ 7 ∣ 100 := by decide
 -- BOOK: end nn-decide

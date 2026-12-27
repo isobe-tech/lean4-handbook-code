@@ -39,4 +39,11 @@ example (X Y Z : Type) (f : Z → X) (g : Z → Y) :
 #check @CategoryTheory.Limits.HasColimit
 -- BOOK: end limit
 
+-- BOOK: begin product-iso
+noncomputable example {C : Type} [Category C] {X Y : C}
+    {p q : BinaryFan X Y} (hp : IsLimit p) (hq : IsLimit q) :
+    p.pt ≅ q.pt :=
+  hp.conePointUniqueUpToIso hq
+-- BOOK: end product-iso
+
 end Handbook.C38

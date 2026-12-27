@@ -55,4 +55,21 @@ example (x y : EuclideanSpace ℝ (Fin 2)) (h : ⟪x, y⟫ = 0) :
   ring
 -- BOOK: end vec-perp
 
+-- BOOK: begin vec-cos-bound
+example (x y : EuclideanSpace ℝ (Fin 2)) (hx : x ≠ 0) (hy : y ≠ 0) :
+    |⟪x, y⟫ / (‖x‖ * ‖y‖)| ≤ 1 := by
+  have h : 0 < ‖x‖ * ‖y‖ :=
+    mul_pos (norm_pos_iff.mpr hx) (norm_pos_iff.mpr hy)
+  rw [abs_div, abs_of_pos h, div_le_iff₀ h, one_mul]
+  exact abs_real_inner_le_norm x y
+-- BOOK: end vec-cos-bound
+
+-- BOOK: begin vec-zero
+example (y : EuclideanSpace ℝ (Fin 2)) :
+    ⟪(0 : EuclideanSpace ℝ (Fin 2)), y⟫ = 0 := by simp
+
+example : ‖(‖(0 : EuclideanSpace ℝ (Fin 2))‖⁻¹ : ℝ) •
+    (0 : EuclideanSpace ℝ (Fin 2))‖ ≠ 1 := by simp
+-- BOOK: end vec-zero
+
 end Handbook.C15

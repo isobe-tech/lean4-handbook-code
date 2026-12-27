@@ -17,7 +17,7 @@ example (K L M : Type) [Field K] [Field L] [Field M]
 -- BOOK: begin adjoin
 -- Adjunction: the smallest intermediate field obtained by adding α to K
 #check @IntermediateField.adjoin
--- an extension of degree 1 is the base field itself
+-- The bottom intermediate field has degree one over the base.
 #check @IntermediateField.finrank_bot
 -- BOOK: end adjoin
 
@@ -25,8 +25,7 @@ example (K L M : Type) [Field K] [Field L] [Field M]
 -- A splitting field: the smallest extension in which the polynomial
 -- factors into linear factors
 #check @Polynomial.IsSplittingField
--- an algebraic closure: an extension splitting every polynomial.
--- It always exists (by Zorn)
+-- An algebraic extension that is algebraically closed.
 #check @AlgebraicClosure
 -- BOOK: end splitting
 

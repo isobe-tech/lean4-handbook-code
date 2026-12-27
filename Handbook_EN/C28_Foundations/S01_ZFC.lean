@@ -4,10 +4,9 @@ import Mathlib
 namespace Handbook.C28
 
 -- BOOK: begin zfc
--- ZFC set theory itself is one of mathlib's objects
-#check ZFSet     -- ZFC set mould
-#check Ordinal   -- Order number
-#check Cardinal  -- Number
+#check ZFSet     -- Sets represented within type theory
+#check Ordinal   -- Order types of well-orders
+#check Cardinal  -- Sizes up to bijection
 -- BOOK: end zfc
 
 -- BOOK: begin zfc-axioms
@@ -31,13 +30,7 @@ example {p : Ordinal → Prop} (i : Ordinal)
 -- BOOK: end transfinite
 
 -- BOOK: begin cantor
--- Cantor's theorem (cardinal version): a < 2^a.
--- The power set is always strictly larger.
 example (a : Cardinal) : a < 2 ^ a := Cardinal.cantor a
-
--- Infinite cardinal arithmetic: κ + κ = κ and κ · κ = κ for κ ≥ ℵ₀
-example (κ : Cardinal) (h : Cardinal.aleph0 ≤ κ) : κ * κ = κ :=
-  Cardinal.mul_eq_self h
 -- BOOK: end cantor
 
 -- BOOK: begin continuum
@@ -52,12 +45,52 @@ example : ¬ (Set.univ : Set ℝ).Countable :=
 -- BOOK: end continuum
 
 -- BOOK: begin diaconescu
--- Diaconescu's theorem: excluded middle follows from the axiom of
--- choice. mathlib's Classical.em is proved along this route.
 #check @Classical.em
+#print axioms Classical.em
 
--- so mathlib works in classical logic
 example (p : Prop) : p ∨ ¬ p := Classical.em p
 -- BOOK: end diaconescu
+
+-- BOOK: begin infinite-product
+example (κ : Cardinal) (h : Cardinal.aleph0 ≤ κ) : κ * κ = κ :=
+  Cardinal.mul_eq_self h
+-- BOOK: end infinite-product
+
+-- BOOK: begin choice-selector
+theorem emOfSelector
+    (pick : {s : Set Bool // s.Nonempty} → Bool)
+    (mem : ∀ s, pick s ∈ s.val) (p : Prop) : p ∨ ¬ p := by
+  let U : {s : Set Bool // s.Nonempty} :=
+    ⟨{b | b = false ∨ p}, false, Or.inl rfl⟩
+  let V : {s : Set Bool // s.Nonempty} :=
+    ⟨{b | b = true ∨ p}, true, Or.inl rfl⟩
+  have hu : pick U = false ∨ p := mem U
+  have hv : pick V = true ∨ p := mem V
+  by_cases h : pick U = pick V
+  · left
+    rcases hu with hu | hp
+    · rcases hv with hv | hp
+      · rw [hu, hv] at h
+        cases h
+      · exact hp
+    · exact hp
+  · right
+    intro hp
+    apply h
+    apply congrArg pick
+    apply Subtype.ext
+    apply Set.ext
+    intro b
+    exact ⟨fun _ => Or.inr hp, fun _ => Or.inr hp⟩
+-- BOOK: end choice-selector
+
+-- BOOK: begin choice-install
+theorem emViaChoice (p : Prop) : p ∨ ¬ p :=
+  emOfSelector (fun s => Classical.choose s.property)
+    (fun s => Classical.choose_spec s.property) p
+
+#print axioms emOfSelector
+#print axioms emViaChoice
+-- BOOK: end choice-install
 
 end Handbook.C28

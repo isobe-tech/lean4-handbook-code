@@ -18,13 +18,11 @@ theorem sqrt2_core (p q : ℕ) (hcop : Nat.gcd p q = 1) :
   -- p is even; write p = 2k
   have hp : 2 ∣ p := two_dvd_of_two_dvd_sq ⟨q ^ 2, h⟩
   obtain ⟨k, hk⟩ := hp
-  -- BOOK: elide begin q is shown to be even in the same way
   rw [hk] at h
   have haux : (2 * k) ^ 2 = 4 * k ^ 2 := by ring
   have h4 : 4 * k ^ 2 = 2 * q ^ 2 := by linarith
   have hq2 : q ^ 2 = 2 * k ^ 2 := by linarith
   have hq : 2 ∣ q := two_dvd_of_two_dvd_sq ⟨k ^ 2, hq2⟩
-  -- BOOK: elide end
   -- p and q both even makes the gcd at least 2,
   -- contradicting coprimality
   have : 2 ∣ Nat.gcd p q := Nat.dvd_gcd ⟨k, hk⟩ hq
@@ -32,9 +30,26 @@ theorem sqrt2_core (p q : ℕ) (hcop : Nat.gcd p q = 1) :
   omega
 -- BOOK: end sqrt2-core
 
+-- BOOK: begin sqrt2-bridge
+theorem sqrtTwoByParity : Irrational (Real.sqrt 2) := by
+  rintro ⟨r, hr⟩
+  have hd : (r.den : ℝ) ≠ 0 := by exact_mod_cast r.den_nz
+  have hs : (r : ℝ) ^ 2 = 2 := by
+    rw [hr, Real.sq_sqrt (by norm_num)]
+  rw [Rat.cast_def, div_pow, div_eq_iff (pow_ne_zero 2 hd)] at hs
+  have hz : r.num ^ 2 = 2 * (r.den : ℤ) ^ 2 := by
+    exact_mod_cast hs
+  apply sqrt2_core r.num.natAbs r.den r.reduced.gcd_eq_one
+  simpa [Int.natAbs_mul, Int.natAbs_pow] using
+    congrArg Int.natAbs hz
+
+#print axioms sqrtTwoByParity
+-- BOOK: end sqrt2-bridge
+
 -- BOOK: begin sqrt2-mathlib
--- From mathlib's general theorem
--- (√n is irrational iff n is not a square)
+-- The library also gives a criterion for natural radicands.
+example (n : ℕ) : Irrational (Real.sqrt n) ↔ ¬IsSquare n :=
+  irrational_sqrt_natCast_iff
 example : Irrational (Real.sqrt 2) := irrational_sqrt_two
 -- BOOK: end sqrt2-mathlib
 

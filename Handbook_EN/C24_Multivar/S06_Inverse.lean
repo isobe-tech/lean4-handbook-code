@@ -38,4 +38,14 @@ example (f : ℝ × ℝ → ℝ × ℝ) (f' : (ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ
 #check @ImplicitFunctionData
 -- BOOK: end implicit-data
 
+-- BOOK: begin inverse-one-side
+def embed (x : ℝ) : ℝ × ℝ := (x, 0)
+
+example : Function.LeftInverse Prod.fst embed := fun _ => rfl
+
+example : ¬ Function.RightInverse Prod.fst embed := by
+  intro h
+  exact zero_ne_one (α := ℝ) (congrArg Prod.snd (h (0, 1)))
+-- BOOK: end inverse-one-side
+
 end Handbook.C24

@@ -35,4 +35,13 @@ example (K V : Type) [Field K] [AddCommGroup V] [Module K V] :
   Module.Basis.exists_basis K V
 -- BOOK: end basis-exists
 
+-- BOOK: begin basis-count
+example {K V : Type} [Field K] [AddCommGroup V] [Module K V]
+    {ι κ : Type} [Fintype ι] [Fintype κ]
+    (b : Module.Basis ι K V) (c : Module.Basis κ K V) :
+    Fintype.card ι = Fintype.card κ := by
+  rw [← Module.finrank_eq_card_basis b,
+      ← Module.finrank_eq_card_basis c]
+-- BOOK: end basis-count
+
 end Handbook.C22

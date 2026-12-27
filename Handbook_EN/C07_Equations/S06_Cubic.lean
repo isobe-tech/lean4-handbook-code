@@ -1,5 +1,5 @@
 /- Chapter 7: Equations and inequalities
-   7.3 Cubic equations -/
+   7.2 Cubic equations -/
 import Mathlib
 
 namespace Handbook.C07

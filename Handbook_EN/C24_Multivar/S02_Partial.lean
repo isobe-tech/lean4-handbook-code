@@ -42,4 +42,34 @@ example (f : ℝ × ℝ → ℝ) (L : ℝ × ℝ →L[ℝ] ℝ) (x v : ℝ × �
 #check @lineDeriv_zero_of_not_lineDifferentiableAt
 -- BOOK: end line-deriv-zero
 
+-- BOOK: begin line-candidate
+noncomputable def slope (p : ℝ × ℝ) : ℝ :=
+  p.1^3 / (p.1^2 + p.2^2)
+
+theorem slope_smul (t : ℝ) (v : ℝ × ℝ) :
+    slope (t • v) = t * slope v := by
+  by_cases ht : t = 0
+  · simp [ht, slope]
+  simp only [slope, Prod.smul_fst, Prod.smul_snd, smul_eq_mul,
+    mul_pow, ← mul_add, ← mul_div_assoc]
+  rw [show t^3 * v.1^3 = t^2 * (t * v.1^3) by ring]
+  exact mul_div_mul_left _ _ (pow_ne_zero 2 ht)
+
+theorem slope_along (v : ℝ × ℝ) :
+    HasLineDerivAt ℝ slope (slope v) 0 v := by
+  unfold HasLineDerivAt
+  simp only [zero_add, slope_smul]
+  simpa using (hasDerivAt_id' (0 : ℝ)).mul_const (slope v)
+-- BOOK: end line-candidate
+
+-- BOOK: begin line-contradiction
+example : ¬ DifferentiableAt ℝ slope 0 := by
+  intro h
+  have hL (v : ℝ × ℝ) : fderiv ℝ slope 0 v = slope v :=
+    (h.hasFDerivAt.hasLineDerivAt v).unique (slope_along v)
+  have hadd := map_add (fderiv ℝ slope 0) (1, 0) (0, 1)
+  rw [hL, hL, hL] at hadd
+  norm_num [slope] at hadd
+-- BOOK: end line-contradiction
+
 end Handbook.C24

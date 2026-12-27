@@ -12,7 +12,7 @@ macro "my_double" x:term : term => `($x + $x)
 
 -- BOOK: begin notation
 -- notation introduces infix syntax; the number gives its precedence
-notation:65 a " ⊕' " b => (a + b) * 2
+local notation:65 a " ⊕' " b => (a + b) * 2
 
 example : (3 ⊕' 4) = 14 := by norm_num
 -- BOOK: end notation
@@ -36,5 +36,11 @@ macro_rules
 
 #eval triple 7  -- Output: 21
 -- BOOK: end macro-rules
+
+-- BOOK: begin add-zero-macro
+macro "right_zero " t:term:max : term => `($t + 0)
+
+example (a b : ℕ) (h : a = b) : right_zero a = b := h
+-- BOOK: end add-zero-macro
 
 end Handbook.C42

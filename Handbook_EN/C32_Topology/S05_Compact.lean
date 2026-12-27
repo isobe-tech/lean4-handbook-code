@@ -21,14 +21,13 @@ example (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y]
     (hf : Continuous f) : IsCompact (f '' s) :=
   hs.image hf
 
--- The closed section is compact (Heine Borel). Chapter 18
+-- A closed, bounded real interval is compact (Chapter 18).
 example (a b : ℝ) : IsCompact (Set.Icc a b) :=
   isCompact_Icc
 -- BOOK: end compact-image
 
 -- BOOK: begin compact-max
--- Maximum value theorem: a continuous function on a compact set attains
--- its maximum.
+-- A maximum needs a point where it can be attained.
 example (s : Set ℝ) (hs : IsCompact s) (hne : s.Nonempty)
     (f : ℝ → ℝ) (hf : ContinuousOn f s) :
     ∃ x ∈ s, IsMaxOn f s x :=
@@ -45,7 +44,7 @@ example (ι : Type) (X : ι → Type) [∀ i, TopologicalSpace (X i)]
 -- BOOK: end tychonoff
 
 -- BOOK: begin compact-fip
--- Finite-intersection property: a decreasing sequence of nonempty
+-- The directed condition includes decreasing sequences of nonempty
 -- compact closed sets has nonempty intersection.
 example (X : Type) [TopologicalSpace X] (t : ℕ → Set X)
     (hdir : Directed (· ⊇ ·) t) (hne : ∀ i, (t i).Nonempty)

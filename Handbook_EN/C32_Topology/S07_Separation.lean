@@ -51,4 +51,25 @@ example (X : Type) [TopologicalSpace X] [NormalSpace X] (s t : Set X)
   exists_continuous_zero_one_of_isClosed hs ht hst
 -- BOOK: end urysohn
 
+-- BOOK: begin filter-nebot
+example {ι X : Type} [TopologicalSpace X] [T2Space X]
+    {l : Filter ι} [l.NeBot] {f : ι → X} {a b : X}
+    (ha : Tendsto f l (𝓝 a)) (hb : Tendsto f l (𝓝 b)) :
+    a = b :=
+  tendsto_nhds_unique ha hb
+
+example (a : ℝ) :
+    Tendsto (fun _ : ℕ => (0 : ℝ)) ⊥ (𝓝 a) :=
+  tendsto_bot
+-- BOOK: end filter-nebot
+
+-- BOOK: begin spec-integers
+example : closure ({⊥} : Set (PrimeSpectrum ℤ)) = Set.univ := by
+  rw [PrimeSpectrum.closure_singleton, PrimeSpectrum.asIdeal_bot,
+    PrimeSpectrum.zeroLocus_bot]
+
+example : ¬ T1Space (PrimeSpectrum ℤ) :=
+  fun h => Int.not_isField (PrimeSpectrum.t1Space_iff_isField.mp h)
+-- BOOK: end spec-integers
+
 end Handbook.C32

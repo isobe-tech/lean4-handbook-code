@@ -37,4 +37,23 @@ example (r : ℝ) (h0 : 0 ≤ r) (h1 : r < 1) :
   tendsto_pow_atTop_nhds_zero_of_lt_one h0 h1
 -- BOOK: end diverge-geom
 
+-- BOOK: begin diverge-two-filters
+example :
+    Tendsto (fun n : ℕ => (-1 : ℝ)^n) atTop
+      (principal ({-1, 1} : Set ℝ)) ∧
+    Tendsto (fun n : ℕ => (-1 : ℝ)^n) atTop
+      (principal (Set.Icc (-1) 1)) := by
+  have h (n : ℕ) : (-1 : ℝ)^n ∈ ({-1, 1} : Set ℝ) := by
+    rcases Nat.even_or_odd n with he | ho
+    · simp [he.neg_one_pow]
+    · simp [ho.neg_one_pow]
+  constructor
+  · exact tendsto_principal.mpr (Eventually.of_forall h)
+  · apply tendsto_principal.mpr
+    filter_upwards with n
+    rcases h n with hn | hn
+    · rw [hn]; norm_num
+    · rw [Set.mem_singleton_iff.mp hn]; norm_num
+-- BOOK: end diverge-two-filters
+
 end Handbook.C17

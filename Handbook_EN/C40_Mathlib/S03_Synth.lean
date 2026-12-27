@@ -5,7 +5,7 @@ import Mathlib
 namespace Handbook.C40
 
 -- BOOK: begin synth
--- #synth answers how an instance was found
+-- #synth shows the instance term that Lean found.
 #synth Ring ℤ
 #synth Field ℚ
 -- BOOK: end synth
@@ -16,7 +16,7 @@ namespace Handbook.C40
 example : Ring ℚ := inferInstance
 example : AddCommGroup ℚ := inferInstance
 
--- ℕ is not a Ring: it has no subtraction
+-- Truncated subtraction does not give additive inverses on ℕ.
 -- example : Ring ℕ := inferInstance   -- fails
 example : CommSemiring ℕ := inferInstance
 -- BOOK: end synth-chain
@@ -31,5 +31,17 @@ example {R : Type*} [CommRing R] (a b : R) :
 example (a b : ℤ) :
     (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by ring
 -- BOOK: end synth-use
+
+-- BOOK: begin order-signatures
+#check @add_comm
+#check @sub_le_sub_right
+#check @Nat.sub_le_sub_right
+
+example (a b c : ℕ) (hab : a ≤ b) : a - c ≤ b - c :=
+  Nat.sub_le_sub_right hab c
+
+example (a b c : ℤ) (hab : a ≤ b) : a - c ≤ b - c :=
+  sub_le_sub_right hab c
+-- BOOK: end order-signatures
 
 end Handbook.C40

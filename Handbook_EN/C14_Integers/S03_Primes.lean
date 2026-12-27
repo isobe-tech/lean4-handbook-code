@@ -43,4 +43,20 @@ example : (6 ∣ 4 * 9) ∧ ¬(6 ∣ 4) ∧ ¬(6 ∣ 9) := by decide
 example : (6 : ℕ).divisors.sum id = 2 * 6 := by decide
 -- BOOK: end divisors
 
+-- BOOK: begin question-primes
+def Goldbach : Prop :=
+  ∀ n : ℕ, 4 ≤ n → Even n →
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ n = p + q
+
+#check Goldbach
+
+example : ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ 42 = p + q :=
+  ⟨5, 37, by norm_num⟩
+-- BOOK: end question-primes
+
+-- BOOK: begin primes-unbounded
+example (n : ℕ) : ∃ p, p ≥ n ∧ Nat.Prime p :=
+  Nat.exists_infinite_primes n
+-- BOOK: end primes-unbounded
+
 end Handbook.C14

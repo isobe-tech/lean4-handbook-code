@@ -35,4 +35,23 @@ example (E F : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
   f.continuous
 -- BOOK: end op-comp
 
+-- BOOK: begin op-iff
+open IsBoundedLinearMap in
+example {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E →ₗ[ℝ] F) :
+    Continuous f ↔ IsBoundedLinearMap ℝ f := by
+  rw [← isLinearMap_and_continuous_iff_isBoundedLinearMap]
+  exact ⟨fun h => ⟨f.isLinear, h⟩, fun h => h.2⟩
+-- BOOK: end op-iff
+
+-- BOOK: begin op-delta
+example {M ε : ℝ} (hM : 0 ≤ M) (hε : 0 < ε) :
+    0 < ε / (M + 1) ∧ M * (ε / (M + 1)) < ε := by
+  have h : 0 < M + 1 := by positivity
+  constructor
+  · exact div_pos hε h
+  · rw [← mul_div_assoc, div_lt_iff₀ h]
+    nlinarith
+-- BOOK: end op-delta
+
 end Handbook.C34

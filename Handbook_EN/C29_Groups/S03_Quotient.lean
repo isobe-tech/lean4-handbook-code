@@ -20,8 +20,7 @@ example (G : Type) [CommGroup G] (H : Subgroup G) : H.Normal :=
 example (G : Type) [Group G] : (Subgroup.center G).Normal :=
   inferInstance
 
--- A kernel is always normal: what a homomorphism collapses is not
--- moved by conjugation
+-- Conjugation sends kernel elements to kernel elements.
 example (G H : Type) [Group G] [Group H] (f : G →* H) :
     f.ker.Normal :=
   inferInstance

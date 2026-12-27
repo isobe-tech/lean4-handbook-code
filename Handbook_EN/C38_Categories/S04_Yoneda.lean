@@ -9,8 +9,8 @@ open CategoryTheory
 -- The Yoneda embedding sends an object X to the functor Hom(−, X)
 #check @CategoryTheory.yoneda
 
--- The Yoneda lemma: the natural transformations out of Hom(X, −)
--- correspond to the elements of F.obj X
+-- The Yoneda lemma: the natural transformations out of Hom(−, X)
+-- correspond to the elements of F.obj (op X)
 #check @CategoryTheory.yonedaEquiv
 -- BOOK: end yoneda
 
@@ -31,5 +31,14 @@ noncomputable example (C : Type) [Category C] (X Y : C)
 -- objects.
 #check @CategoryTheory.MonoidalCategory
 -- BOOK: end monoidal
+
+-- BOOK: begin yoneda-recovery
+open Opposite in
+example {C : Type} [Category.{0} C] {X Y : C}
+    {F : Cᵒᵖ ⥤ Type} (α : yoneda.obj X ⟶ F) (f : Y ⟶ X) :
+    F.map f.op (yonedaEquiv α) = α.app (op Y) f := by
+  rw [yonedaEquiv_naturality, yonedaEquiv_apply]
+  simp
+-- BOOK: end yoneda-recovery
 
 end Handbook.C38

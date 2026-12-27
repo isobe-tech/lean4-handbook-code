@@ -28,4 +28,20 @@ example : ((2 : ℝ) ^ ((1 : ℝ) / 12)) ^ (12 : ℕ) = 2 := by
     Real.rpow_one]
 -- BOOK: end rpow-twelfth
 
+-- BOOK: begin rpow-negative
+example : (-2 : ℝ) ^ (3 : ℕ) = -8 := by norm_num
+
+example : (-8 : ℝ) ^ ((1 : ℝ) / 3) = 1 := by
+  rw [Real.rpow_def_of_neg (by norm_num : (-8 : ℝ) < 0),
+    Real.log_neg_eq_log, show (8 : ℝ) = 2 ^ (3 : ℕ) by norm_num,
+    Real.log_pow]
+  have he : ((3 : ℕ) : ℝ) * Real.log 2 * (1 / 3) = Real.log 2 := by
+    push_cast
+    ring
+  rw [he, Real.exp_log (by norm_num : (0 : ℝ) < 2),
+    show (1 : ℝ) / 3 * Real.pi = Real.pi / 3 by ring,
+    Real.cos_pi_div_three]
+  norm_num
+-- BOOK: end rpow-negative
+
 end Handbook.C11

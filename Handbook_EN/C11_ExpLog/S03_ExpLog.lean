@@ -74,4 +74,31 @@ example (x y : ℝ) :
 example : Real.log 1 = 0 := Real.log_one
 -- BOOK: end explog-exercises
 
+-- BOOK: begin log-boundary
+example : Real.log 0 = 0 := Real.log_zero
+example (x : ℝ) : Real.log (-x) = Real.log x :=
+  Real.log_neg_eq_log x
+
+example : 0 < Real.log (-2) := by
+  rw [Real.log_neg_eq_log]
+  exact Real.log_pos (by norm_num)
+
+example : Real.exp (Real.log (-2)) = 2 := by
+  rw [Real.log_neg_eq_log, Real.exp_log (by norm_num)]
+-- BOOK: end log-boundary
+
+-- BOOK: begin log-iff
+example (x : ℝ) : Real.exp (Real.log x) = x ↔ 0 < x := by
+  constructor
+  · intro h
+    exact h ▸ Real.exp_pos (Real.log x)
+  · exact Real.exp_log
+-- BOOK: end log-iff
+
+-- BOOK: begin log-sum-counter
+example : Real.log (1 + 1) ≠ Real.log 1 + Real.log 1 := by
+  rw [Real.log_one, add_zero]
+  exact ne_of_gt (Real.log_pos (by norm_num))
+-- BOOK: end log-sum-counter
+
 end Handbook.C11

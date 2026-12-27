@@ -3,8 +3,8 @@ import Mathlib
 
 namespace Handbook.C35
 
--- p = 7 numeric instances to fix and define concrete values
-instance : Fact (Nat.Prime 7) := ⟨by norm_num⟩
+-- Keep the numerical primality instance local to this file.
+local instance : Fact (Nat.Prime 7) := ⟨by norm_num⟩
 
 -- BOOK: begin legendre-values
 -- The Legendre symbol: 1 for a quadratic residue, −1 for a
@@ -36,5 +36,20 @@ example (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) :
     legendreSym p (-1) = ZMod.χ₄ p :=
   legendreSym.at_neg_one hp
 -- BOOK: end quad-reciprocity
+
+-- BOOK: begin reciprocity-103
+section
+local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 103) := ⟨by decide⟩
+
+example : legendreSym 103 5 = -1 := by
+  have h := legendreSym.quadratic_reciprocity_one_mod_four
+    (p := 5) (q := 103) rfl (by decide)
+  calc
+    _ = legendreSym 5 103 := h
+    _ = legendreSym 5 3 := legendreSym.mod 5 103
+    _ = -1 := by decide
+end
+-- BOOK: end reciprocity-103
 
 end Handbook.C35

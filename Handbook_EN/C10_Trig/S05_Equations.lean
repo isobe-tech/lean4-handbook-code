@@ -1,5 +1,5 @@
 /- Chapter 10: Trigonometric functions
-   10.5 Trigonometric equations -/
+   10.8 Trigonometric equations -/
 import Mathlib
 
 open Real
@@ -19,5 +19,15 @@ example (x : ℝ) :
     Real.cos x = 1 ↔ ∃ n : ℤ, (n : ℝ) * (2 * π) = x :=
   Real.cos_eq_one_iff x
 -- BOOK: end trig-eq-cos
+
+-- BOOK: begin trig-tan-zeros
+example (x : ℝ) :
+    Real.tan x = 0 ↔ ∃ k : ℤ, (k : ℝ) * π / 2 = x :=
+  Real.tan_eq_zero_iff
+
+example (x : ℝ) (hx : Real.cos x ≠ 0) :
+    Real.tan x = 0 ↔ ∃ k : ℤ, (k : ℝ) * π = x :=
+  Real.tan_eq_zero_iff' hx
+-- BOOK: end trig-tan-zeros
 
 end Handbook.C10

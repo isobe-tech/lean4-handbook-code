@@ -46,7 +46,7 @@ example : Nat.ofDigits 2 [1, 0, 1, 1, 0, 1] = 45 := by decide
 -- BOOK: end num-digits
 
 -- BOOK: begin num-decimal
--- The decimal expansion of a rational always repeats.
+-- A rational decimal terminates or eventually repeats.
 -- The repeating block of 1/7 is 142857.
 #eval (10 ^ 6 / 7 : ℕ)  -- output: 142857
 #eval 142857 * 7        -- output: 999999 (= 10⁶ − 1)
@@ -54,5 +54,13 @@ example : Nat.ofDigits 2 [1, 0, 1, 1, 0, 1] = 45 := by decide
 -- "999999 is divisible by 7" is the reason for the repeating block
 example : 7 ∣ 10 ^ 6 - 1 := by decide
 -- BOOK: end num-decimal
+
+-- BOOK: begin num-least-period
+example : ∀ k : ℕ, 0 < k → k < 6 → ¬ 7 ∣ 10 ^ k - 1 := by
+  intro k hk h6
+  interval_cases k <;> decide
+
+example : (142857 : ℚ) / (10 ^ 6 - 1) = 1 / 7 := by norm_num
+-- BOOK: end num-least-period
 
 end Handbook.C06

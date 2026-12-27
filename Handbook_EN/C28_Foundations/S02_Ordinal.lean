@@ -38,4 +38,10 @@ example : (1 : Ordinal) + Ordinal.omega0 ≠ Ordinal.omega0 + 1 := by
 #check @exists_wellFoundedLT
 -- BOOK: end ordinal-wf
 
+-- BOOK: begin ordinal-cardinal
+open Ordinal in
+example : (omega0 + 1).card = omega0.card := by
+  rw [card_add, add_comm, ← card_add, one_add_omega0]
+-- BOOK: end ordinal-cardinal
+
 end Handbook.C28

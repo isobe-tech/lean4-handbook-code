@@ -10,7 +10,7 @@ open Lean Meta
 -- inside MetaM
 #eval show MetaM Unit from do
   let e ← mkAppM ``Nat.add #[mkNatLit 1, mkNatLit 2]
-  IO.println (← ppExpr e)  -- Output: 1 + 2
+  IO.println (← ppExpr e)  -- Output: Nat.add 1 2
 -- BOOK: end expr-inspect
 
 -- BOOK: begin expr-kind
@@ -28,9 +28,19 @@ open Lean Meta
 -- whnf reduces to weak head normal form, computing just enough
 #eval show MetaM Unit from do
   let e ← mkAppM ``Nat.add #[mkNatLit 2, mkNatLit 3]
-  IO.println (← ppExpr e)      -- Output: 2 + 3
-  let v ← whnf e               -- Close
+  IO.println (← ppExpr e)      -- Output: Nat.add 2 3
+  let v ← whnf e
   IO.println (← ppExpr v)      -- Output: 5
 -- BOOK: end expr-whnf
+
+-- BOOK: begin defeq-state
+#eval show MetaM Unit from do
+  let a ← mkFreshExprMVar (mkConst ``Nat)
+  let e ← mkAppM ``Nat.add #[a, mkNatLit 0]
+  IO.println (e == a)
+  IO.println (← isDefEq e a)
+  IO.println (← isDefEq e (mkNatLit 7))
+  IO.println (← ppExpr (← instantiateMVars a))
+-- BOOK: end defeq-state
 
 end Handbook.C42

@@ -36,13 +36,11 @@ example (G : Type) [Group G] [Fintype G] (g : G) :
 -- BOOK: end perm-sign
 
 -- BOOK: begin solvable
--- A solvable group: one that decomposes into abelian layers
 #check @IsSolvable
-
--- Symmetric groups of degree at least five are not solvable.
--- This is why there is no formula by radicals for general quintic
--- equations (Chapter 31).
 #check @Equiv.Perm.not_solvable
+
+example : ¬ IsSolvable (Equiv.Perm (Fin 5)) :=
+  Equiv.Perm.fin_5_not_solvable
 -- BOOK: end solvable
 
 -- BOOK: begin abelian-structure

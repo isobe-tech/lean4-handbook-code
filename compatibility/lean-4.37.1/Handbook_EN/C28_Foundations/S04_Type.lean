@@ -1,0 +1,43 @@
+module
+/- English edition source: Handbook/C28_Foundations/S04_Type.lean. -/
+public import Mathlib
+
+@[expose] public section
+
+namespace Handbook.C28
+
+-- BOOK: begin type-axioms
+-- Three standard axioms in the examples in this book.
+-- propositional extensionality (equivalent propositions are equal)
+#check @propext
+
+-- soundness of quotients (equivalent elements have the same class)
+#check @Quot.sound
+
+-- the axiom of choice (extracting an element of a nonempty type)
+#check @Classical.choice
+-- BOOK: end type-axioms
+
+-- BOOK: begin type-prop
+-- Prop is the universe of propositions. By proof irrelevance,
+-- two proofs of the same proposition are definitionally equal.
+example (p : Prop) (h1 h2 : p) : h1 = h2 := rfl
+
+-- Type is the universe of data; this does not hold there
+#check @Nat
+#check @Prop
+-- BOOK: end type-prop
+
+-- BOOK: begin type-noncomputable
+-- Extract a value with no executable choice function.
+noncomputable def pick (α : Type) (h : Nonempty α) : α :=
+  Classical.choice h
+
+-- A computable family indexed by length.
+def zeros (n : ℕ) : Vector ℕ n := Vector.replicate n 0
+
+example (n : ℕ) : (zeros n).toArray.size = n :=
+  (zeros n).size_toArray
+-- BOOK: end type-noncomputable
+
+end Handbook.C28

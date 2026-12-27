@@ -28,18 +28,50 @@ example {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 -- BOOK: end unique-main
 
 -- BOOK: begin unique-gronwall
--- Gronwall inequality. When an error occurs proportionally to itself,
--- The growth can be bounded by an exponential function.
+-- Apply the estimate to the difference of solutions.
 #check @gronwallBound
 #check @norm_le_gronwallBound_of_norm_deriv_right_le
 -- BOOK: end unique-gronwall
 
 -- BOOK: begin unique-dist
--- The distance between two trajectories whose initial values ​​deviate
--- can also be suppressed by an exponential function.
--- This is the continuous dependence of the solution on the initial
--- value.
+-- The estimate allows exponential growth of the initial error.
 #check @dist_le_of_trajectories_ODE
 -- BOOK: end unique-dist
+
+-- BOOK: begin unique-branch
+noncomputable def drift (x : ℝ) : ℝ := 2 * Real.sqrt |x|
+
+theorem resting (t : ℝ) :
+    HasDerivAt (fun _ : ℝ => (0 : ℝ)) (drift 0) t := by
+  simpa [drift] using (hasDerivAt_const t (0 : ℝ))
+
+theorem moving (t : ℝ) (ht : 0 ≤ t) :
+    HasDerivAt (fun s : ℝ => s^2) (drift (t^2)) t := by
+  simpa [drift, abs_of_nonneg (sq_nonneg t), Real.sqrt_sq ht]
+    using (hasDerivAt_pow 2 t)
+-- BOOK: end unique-branch
+
+-- BOOK: begin unique-no-lipschitz
+example (K : NNReal) : ¬ LipschitzWith K drift := by
+  intro h
+  have agree : EqOn (fun _ : ℝ => (0 : ℝ))
+      (fun t : ℝ => t^2) (Icc 0 1) := by
+    apply ODE_solution_unique (v := fun _ => drift) (K := K)
+    · exact fun _ => h
+    · exact continuousOn_const
+    · exact fun t _ => (resting t).hasDerivWithinAt
+    · fun_prop
+    · exact fun t ht => (moving t ht.1).hasDerivWithinAt
+    · norm_num
+  have bad := agree (right_mem_Icc.mpr zero_le_one)
+  norm_num at bad
+-- BOOK: end unique-no-lipschitz
+
+-- BOOK: begin spiral-sign
+example (x y c : ℝ) :
+    2*x * (-y + c*x*(x^2 + y^2)) +
+    2*y * ( x + c*y*(x^2 + y^2)) =
+    2*c * (x^2 + y^2)^2 := by ring
+-- BOOK: end spiral-sign
 
 end Handbook.C25

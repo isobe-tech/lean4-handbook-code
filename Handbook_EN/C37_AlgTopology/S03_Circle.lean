@@ -26,4 +26,16 @@ example : SimplyConnectedSpace ℝ := by infer_instance
 #check @Circle
 -- BOOK: end simply-connected
 
+-- BOOK: begin no-retraction
+theorem noLeftInverse {A B : Type} [Nontrivial A] [Subsingleton B]
+    (i : A → B) (r : B → A) : ¬ Function.LeftInverse r i := by
+  intro h
+  obtain ⟨x, y, hxy⟩ := exists_pair_ne A
+  exact hxy (h.injective (Subsingleton.elim (i x) (i y)))
+
+example (i : ℤ → Unit) (r : Unit → ℤ) :
+    ¬ Function.LeftInverse r i :=
+  noLeftInverse i r
+-- BOOK: end no-retraction
+
 end Handbook.C37

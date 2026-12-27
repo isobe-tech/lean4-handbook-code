@@ -4,6 +4,7 @@ import Mathlib
 namespace Handbook.C36
 
 open Manifold
+open scoped ContDiff
 
 -- BOOK: begin charted-space
 -- A charted space: locally homeomorphic to a model space
@@ -29,5 +30,17 @@ noncomputable example :
       (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) := by
   infer_instance
 -- BOOK: end chart-inverse
+
+-- BOOK: begin circle-overlap
+example (x y : ℝ) (hc : x ^ 2 + y ^ 2 = 1)
+    (hn : 1 - y ≠ 0) (hs : 1 + y ≠ 0) :
+    x / (1 - y) * (x / (1 + y)) = 1 := by
+  field_simp
+  nlinarith
+
+example (t : ℝ) (ht : t ≠ 0) :
+    ContDiffAt ℝ ∞ (fun s : ℝ => s⁻¹) t :=
+  contDiffAt_inv ℝ ht
+-- BOOK: end circle-overlap
 
 end Handbook.C36

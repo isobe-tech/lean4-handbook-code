@@ -9,7 +9,8 @@ open Complex
 -- The imaginary unit I, with I² = −1.
 example : I ^ 2 = -1 := I_sq
 
-#eval (2 + 3 * I) * (2 - 3 * I)  -- Output: 13 + 0i
+-- Multiply the coordinate pairs (2, 3) and (2, -3).
+#eval show ℤ × ℤ from (2 * 2 - 3 * (-3), 2 * (-3) + 3 * 2)
 -- BOOK: end complex-i
 
 -- BOOK: begin complex-conj
@@ -47,5 +48,12 @@ example (f : ℂ → ℂ) (hf : Differentiable ℂ f)
     f z = f w :=
   hf.apply_eq_apply_of_bounded hb z w
 -- BOOK: end liouville
+
+-- BOOK: begin de-moivre
+example (z : ℂ) (n : ℕ) :
+    (cos z + sin z * I) ^ n =
+      cos (↑n * z) + sin (↑n * z) * I :=
+  cos_add_sin_mul_I_pow n z
+-- BOOK: end de-moivre
 
 end Handbook.C26

@@ -4,7 +4,7 @@ import Mathlib
 namespace Handbook.C28
 
 -- BOOK: begin type-axioms
--- The only three axioms behind Lean.
+-- Three standard axioms in the examples in this book.
 -- propositional extensionality (equivalent propositions are equal)
 #check @propext
 
@@ -26,14 +26,15 @@ example (p : Prop) (h1 h2 : p) : h1 = h2 := rfl
 -- BOOK: end type-prop
 
 -- BOOK: begin type-noncomputable
--- A definition using the axiom above has no computation procedure,
--- so it is marked noncomputable
+-- Extract a value with no executable choice function.
 noncomputable def pick (α : Type) (h : Nonempty α) : α :=
   Classical.choice h
 
--- Dependent function type: the return type depends on the argument.
--- ZFC's functions cannot express this
-#check @Vector
+-- A computable family indexed by length.
+def zeros (n : ℕ) : Vector ℕ n := Vector.replicate n 0
+
+example (n : ℕ) : (zeros n).toArray.size = n :=
+  (zeros n).size_toArray
 -- BOOK: end type-noncomputable
 
 end Handbook.C28

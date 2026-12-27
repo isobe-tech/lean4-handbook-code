@@ -20,19 +20,25 @@ example (a b c : ℕ) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by
 -- BOOK: end read-apply
 
 -- BOOK: begin read-cast
--- exact goes through only when the types match exactly.
--- If ℕ and ℤ are mixed, line up the types with push_cast.
+-- The hypothesis compares naturals. The goal compares integers.
+-- exact_mod_cast normalizes casts to make the comparison match.
 example (n : ℕ) (h : 2 ≤ n) : (2 : ℤ) ≤ (n : ℤ) := by
   exact_mod_cast h
 -- BOOK: end read-cast
 
 -- BOOK: begin read-rw-fail
--- rw only rewrites "parts that match syntactically".
--- It does not reach under a binder, so use simp only.
+-- simp only applies h to the variable bound by this lambda.
 example (f : ℕ → ℕ) (h : ∀ x, f x = x) :
     (fun y => f y) = fun y => y := by
   simp only [h]
 -- BOOK: end read-rw-fail
+
+-- BOOK: begin read-funext
+example (f : ℕ → ℕ) (h : ∀ x, f x = x) :
+    (fun y => f y) = fun y => y := by
+  funext y
+  exact h y
+-- BOOK: end read-funext
 
 -- BOOK: begin read-eps
 -- A preview of analysis. If something is ≤ every positive number, it is

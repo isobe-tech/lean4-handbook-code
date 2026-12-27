@@ -1,20 +1,20 @@
 /- Chapter 9: Plane figures and elementary geometry
-   9.8 Ceva and Menelaus -/
+   9.7 Ceva and Menelaus -/
 import Mathlib
 
 namespace Handbook.C09
 
 -- BOOK: begin ceva-identity
--- The algebraic core of Ceva's theorem: the product of the three
--- ratios is 1. Writing the dividing points with t, it is an identity.
+-- After deriving the ratios from areas, we can cancel them.
+-- This step alone carries no geometric hypotheses.
 example (x y z : ℝ) (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :
     (x / y) * (y / z) * (z / x) = 1 := by
   field_simp
 -- BOOK: end ceva-identity
 
 -- BOOK: begin menelaus-sign
--- For Menelaus the product of the ratios is -1.
--- The sign is what separates the two theorems.
+-- Check the sign if exactly one ratio is negated.
+-- Geometry must supply the directed ratios separately.
 example (x y z : ℝ) (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :
     (x / y) * (y / z) * (-(z / x)) = -1 := by
   field_simp
@@ -29,5 +29,20 @@ example (a b c : ℝ × ℝ) :
   simp [Prod.smul_mk]
   constructor <;> ring
 -- BOOK: end ceva-centroid
+
+-- BOOK: begin ceva-median
+noncomputable def center (a b c : ℝ × ℝ) : ℝ × ℝ :=
+  (1 / 3 : ℝ) • (a + b + c)
+
+noncomputable def alongMedian (a b c : ℝ × ℝ) : ℝ × ℝ :=
+  a + (2 / 3 : ℝ) • ((1 / 2 : ℝ) • (b + c) - a)
+
+example (a b c : ℝ × ℝ) :
+    center a b c = alongMedian a b c ∧
+    center a b c = alongMedian b c a ∧
+    center a b c = alongMedian c a b := by
+  unfold center alongMedian
+  refine ⟨?_, ?_, ?_⟩ <;> module
+-- BOOK: end ceva-median
 
 end Handbook.C09

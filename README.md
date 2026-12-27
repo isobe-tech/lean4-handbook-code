@@ -55,7 +55,7 @@ lake build           # 全コードを検証(日本語版・英語版の両方)
 変わっていることがあります。本書のコードが手元で通らないときは、まず
 `lean-toolchain` を照合してください。
 
-日本語版・英語版とも全 218 ファイルが `lake build` を通過しています。
+日本語版は 218、英語増訂版は 268 の Lean ファイルで構成しています。
 `sorry` は使っていません。
 
 ### 構成
@@ -74,16 +74,15 @@ Handbook/              日本語版
 ├── C40_Mathlib/ …     第40章以降(第V部 Lean の深層)
 └── AppA_Tactics/      付録A tactic リファレンス
 
-Handbook_EN/           英語版(同じ章立て、コメントは英語)
+Handbook_EN/           英語増訂版（演習と研究特集を含む）
 ```
 
 第1章(読み方)と第43章(プロジェクトの設計)にはコードがないため、
 対応するディレクトリはありません。
 
-`Handbook/` と `Handbook_EN/` はファイル単位で対応しています(同じパスに
-同じ名前のファイルが 218 ずつ)。ただし英語版は逐語訳ではありません。
-コメントの言語が違うほか、53 ファイルはコードそのものも異なります
-(取り上げる例を差し替えたもの、英語版で証明を書き直したものがあります)。
+英語版の増訂内容、初版当時のファイル、別の Lean バージョンで実行する
+手順は [英語版の改訂記録](Handbook_EN/REVISION.md) にまとめました。
+英語版の第1章と第43章に対応する演習は `Handbook_EN/Workshop/` にあります。
 
 ### 本文との対応
 
@@ -105,80 +104,50 @@ Handbook_EN/           英語版(同じ章立て、コメントは英語)
 
 ## English
 
-The complete Lean 4 code printed in *Lean 4 Mathematics Handbook — From
-High-School Mathematics to Modern Mathematics*.
+**Lean 4 Mathematics Handbook · EN-2026-12** is the expanded English companion.
+Use [the revision guide](Handbook_EN/REVISION.md) to match the files to your copy.
+The [first-release snapshot](https://github.com/isobe-tech/lean4-handbook-code/tree/f80239ef4e6429be593b3448bbfbd7e744d7f461/Handbook_EN)
+preserves the August 2026 examples.
 
-Every code box in the book is extracted mechanically from the real files in
-this repository. No code was rewritten for the page, so what is printed in the
-book runs here as it stands.
+### Check the reference project
 
-### Running it
-
-```bash
-lake exe cache get   # fetch the prebuilt mathlib (skipping this costs hours)
-lake build           # check all the code, both editions
+```sh
+lean --version
+lake exe cache get
+lake build Handbook_EN
+lake env lean Handbook_EN/C03_Setup/S01_FirstProof.lean
 ```
 
-`elan` installs the release recorded in `lean-toolchain` on its own, so there
-is no need to name a Lean version by hand.
+The root uses Lean and mathlib v4.32.0. `lake build Handbook_EN` checks 268 English source modules.
+A bare `lake build` also checks the Japanese project. The libraries are separate.
+Examples for the other six languages remain in [translations](translations/).
 
-To check one edition only, use `lake build Handbook_EN` for the English
-sources or `lake build Handbook` for the Japanese ones.
+### Find an example
 
-### Verified environment
-
-| | |
+| In the book | Where to look |
 |---|---|
-| Lean | v4.32.0 |
-| mathlib | v4.32.0 |
+| A code box | The file named on its tab. Read the surrounding imports, namespace and hypotheses. |
+| The final case study | [Sums of cubes](Handbook_EN/C44_CaseStudy/S02_Explore.lean) |
+| Landmark Proofs in Lean | [The three sets of worked examples](Handbook_EN/Afterword/) |
+| Proof Workshop | [44 problems](Handbook_EN/Workshop/), one file per chapter |
+| Reference material | [Tactics](Handbook_EN/AppA_Tactics/), [lookup](Handbook_EN/AppB_Dictionary/), [notation](Handbook_EN/AppC_Symbols/), [diagnostics](Handbook_EN/AppD_Troubleshooting/) |
 
-The versions are pinned. mathlib is developed actively and declaration names
-change between releases, so if the book's code does not go through on your
-machine, check `lean-toolchain` first.
+Search for `-- BOOK: begin` to locate the source passages. Diagnostic exercises can
+contain a deliberate error inside `#guard_msgs`. Run the whole file to check both the
+expected message and the repair.
 
-All 218 files pass `lake build` in each edition. No `sorry` is used
-anywhere.
+### Try the newer toolchain
 
-### Layout
+The [v4.37.1 project](compatibility/lean-4.37.1/) has its own toolchain, manifest
+and source tree. Open that folder as the project root. Keep the reference project intact.
 
-Under `Handbook_EN/` there is one directory per chapter and one file per
-section.
-
-```
-Handbook_EN/           English edition
-├── C02_Tour/          Chapter 2  A tour of Lean 4
-├── C03_Setup/         Chapter 3  Setting up
-├── C04_Language/      Chapter 4  The Lean language
-├── C05_Proofs/        Chapter 5  Writing proofs
-├── C06_Numbers/ …     Chapter 6 on (Part II, school mathematics)
-├── C16_Sets/ …        Chapter 16 on (Part III, analysis and linear algebra)
-├── C28_Foundations/ … Chapter 28 on (Part IV, modern mathematics)
-├── C40_Mathlib/ …     Chapter 40 on (Part V, mastering Lean)
-└── AppA_Tactics/      Appendix A, the tactic reference
-
-Handbook/              Japanese edition (same chapter plan, Japanese comments)
+```sh
+cd compatibility/lean-4.37.1
+lean --version
+lake exe cache get
+lake build Handbook_EN
 ```
 
-Chapter 1 (how to read the book) and Chapter 43 (designing a project) carry no
-code, so they have no directory.
-
-`Handbook/` and `Handbook_EN/` correspond file for file: 218 files each, at
-the same paths under the same names. The English edition is not a word-for-word
-translation, though. Besides the language of the comments, 53 files differ in
-the code itself, where a worked example was replaced or a proof rewritten for
-the English edition.
-
-### How the code maps to the book
-
-Each file carries `-- BOOK: begin <tag>` and `-- BOOK: end <tag>` markers. What
-is printed in the book is exactly the region between them. There is verified
-code outside the markers too, left out of the book for want of space.
-
-### Errata
-
-Kept in [ERRATA.md](ERRATA.md). If you find a mistake, please open an issue.
-
-### License
-
-The code in this repository is MIT licensed ([LICENSE](LICENSE)). The text and
-figures of the books themselves are not.
+See [English errata](ERRATA.md#english) for corrections.
+The companion code is distributed under the [MIT license](LICENSE).
+The author retains copyright in the book text and illustrations.

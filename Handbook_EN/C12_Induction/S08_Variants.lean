@@ -3,13 +3,17 @@ import Mathlib
 
 namespace Handbook.C12
 
+-- BOOK: begin var-small
+example (n : ℕ) (h : n < 5) : 2 ^ n > n ^ 2 ↔ n ≤ 1 := by
+  interval_cases n <;> decide
+-- BOOK: end var-small
+
 -- BOOK: begin var-from
--- Induction starting partway along, for a claim holding only for n ≥ 5
+-- Start the induction at 5, just after the last exception.
 example (n : ℕ) (hn : 5 ≤ n) : 2 ^ n > n ^ 2 := by
   induction n, hn using Nat.le_induction with
   | base => norm_num
   | succ n hn ih =>
-    have h1 : 1 ≤ n := by omega
     calc 2 ^ (n + 1) = 2 * 2 ^ n := by ring
       _ > 2 * n ^ 2 := by omega
       _ ≥ (n + 1) ^ 2 := by nlinarith
@@ -20,7 +24,9 @@ example (n : ℕ) (hn : 5 ≤ n) : 2 ^ n > n ^ 2 := by
 example (l : List ℕ) : l.reverse.length = l.length := by
   induction l with
   | nil => rfl
-  | cons a t ih => simp
+  | cons a t ih =>
+    simp only [List.reverse_cons, List.length_append,
+      List.length_cons, List.length_nil, ih]
 -- BOOK: end var-list
 
 -- BOOK: begin var-two

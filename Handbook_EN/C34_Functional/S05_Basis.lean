@@ -33,8 +33,8 @@ example (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 example (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (ι : Type) [Fintype ι] (v : ι → E) (h : Orthonormal ℝ v)
     (l : ι → ℝ) (i : ι) :
-    inner ℝ (∑ j, l j • v j) (v i) = l i := by
-  simpa using h.inner_left_fintype l i
+    inner ℝ (v i) (∑ j, l j • v j) = l i :=
+  h.inner_right_fintype l i
 -- BOOK: end coefficient
 
 -- BOOK: begin hilbert-basis
@@ -45,5 +45,14 @@ example (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 -- in finite dimension it is realized as an orthonormal basis
 #check @OrthonormalBasis
 -- BOOK: end hilbert-basis
+
+-- BOOK: begin complex-coeff
+example {E ι : Type} [NormedAddCommGroup E]
+    [InnerProductSpace ℂ E] [Fintype ι]
+    (v : ι → E) (h : Orthonormal ℂ v) (l : ι → ℂ) (i : ι) :
+    inner ℂ (v i) (∑ j, l j • v j) = l i ∧
+    inner ℂ (∑ j, l j • v j) (v i) = star (l i) :=
+  ⟨h.inner_right_fintype l i, h.inner_left_fintype l i⟩
+-- BOOK: end complex-coeff
 
 end Handbook.C34

@@ -50,4 +50,12 @@ noncomputable example (E : Type) [NormedAddCommGroup E]
   InnerProductSpace.toDual ℝ E
 -- BOOK: end riesz
 
+-- BOOK: begin parallelogram-fails
+example :
+    let u : ℝ × ℝ := (1, 0)
+    let v : ℝ × ℝ := (0, 1)
+    ‖u + v‖ ^ 2 + ‖u - v‖ ^ 2 ≠ 2 * (‖u‖ ^ 2 + ‖v‖ ^ 2) := by
+  norm_num [Prod.norm_def]
+-- BOOK: end parallelogram-fails
+
 end Handbook.C34

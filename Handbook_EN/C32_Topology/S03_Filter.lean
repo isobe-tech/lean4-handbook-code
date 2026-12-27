@@ -27,7 +27,7 @@ example (X : Type) [TopologicalSpace X] (x : X) (s : Set X) :
     s ∈ 𝓝 x ↔ ∃ t ⊆ s, IsOpen t ∧ x ∈ t :=
   mem_nhds_iff
 
--- Continuity is restated as sending neighborhoods to neighborhoods
+-- Continuity at a point pulls neighborhoods back to neighborhoods.
 example (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y]
     (f : X → Y) : Continuous f ↔ ∀ x, ContinuousAt f x :=
   continuous_iff_continuousAt

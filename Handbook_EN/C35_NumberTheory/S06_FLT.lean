@@ -34,4 +34,14 @@ example (m k : ℤ) :
   ring
 -- BOOK: end pythagorean
 
+-- BOOK: begin flt-reduction
+example : FermatLastTheoremFor 8 :=
+  FermatLastTheoremFor.mono (by decide : 4 ∣ 8)
+    fermatLastTheoremFour
+
+example (h : ∀ p : ℕ, p.Prime → Odd p → FermatLastTheoremFor p) :
+    FermatLastTheorem :=
+  FermatLastTheorem.of_odd_primes h
+-- BOOK: end flt-reduction
+
 end Handbook.C35

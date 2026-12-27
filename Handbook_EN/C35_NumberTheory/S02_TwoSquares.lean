@@ -1,5 +1,5 @@
 /- Chapter 35: Number theory
-   35.3 Fermat's two-square theorem -/
+   35.2 Fermat's two-square theorem -/
 import Mathlib
 
 namespace Handbook.C35

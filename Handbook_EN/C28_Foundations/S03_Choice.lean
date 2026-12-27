@@ -20,12 +20,9 @@ example (K V : Type) [Field K] [AddCommGroup V] [Module K V] :
 -- BOOK: end choice-zorn
 
 -- BOOK: begin choice-audit
--- #print axioms audits mechanically which axioms were used.
--- Classical.choice appearing means the axiom of choice was used
+-- Inspect these declarations and their dependencies.
 #print axioms Module.Basis.exists_basis
 #print axioms Cardinal.cantor
--- output (for both):
--- depends on axioms: [propext, Classical.choice, Quot.sound]
 -- BOOK: end choice-audit
 
 end Handbook.C28

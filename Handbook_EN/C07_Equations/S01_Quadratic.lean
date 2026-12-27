@@ -1,6 +1,5 @@
 /- Chapter 7: Equations and inequalities
-   7.1 Linear equations
-   7.2 Quadratic equations -/
+   7.1 Linear and quadratic equations, extrema and sharp bounds -/
 import Mathlib
 
 namespace Handbook.C07
@@ -46,16 +45,46 @@ example (x : ℝ) :
 -- BOOK: end quad-vieta
 
 -- BOOK: begin quad-minmax
--- On [0, 3] the minimum of x^2 - 2x is -1 and the maximum is 3
-example (x : ℝ) (h0 : 0 ≤ x) (h3 : x ≤ 3) :
-    -1 ≤ x ^ 2 - 2 * x := by
+-- The lower bound holds on the whole real line.
+theorem parabolaLower (x : ℝ) : -1 ≤ x ^ 2 - 2 * x := by
   nlinarith [sq_nonneg (x - 1)]
 
-example (x : ℝ) (h0 : 0 ≤ x) (h3 : x ≤ 3) :
+-- Both endpoints enter the upper-bound argument.
+theorem parabolaUpper (x : ℝ) (h0 : 0 ≤ x) (h3 : x ≤ 3) :
     x ^ 2 - 2 * x ≤ 3 := by
   have hx1 : (0:ℝ) ≤ x + 1 := by linarith
   nlinarith [mul_nonneg (sub_nonneg.mpr h3) hx1]
 -- BOOK: end quad-minmax
+
+-- BOOK: begin quad-attain
+example : IsMinOn (fun x : ℝ => x ^ 2 - 2 * x) (Set.Icc 0 3) 1 := by
+  apply isMinOn_iff.mpr
+  intro x _
+  calc
+    (1 : ℝ) ^ 2 - 2 * 1 = -1 := by norm_num
+    _ ≤ x ^ 2 - 2 * x := parabolaLower x
+
+example : IsMaxOn (fun x : ℝ => x ^ 2 - 2 * x) (Set.Icc 0 3) 3 := by
+  apply isMaxOn_iff.mpr
+  intro x hx
+  calc
+    x ^ 2 - 2 * x ≤ 3 := parabolaUpper x hx.1 hx.2
+    _ = (3 : ℝ) ^ 2 - 2 * 3 := by norm_num
+-- BOOK: end quad-attain
+
+-- BOOK: begin quad-sharp
+example : (3 : ℝ) < 4 ^ 2 - 2 * 4 := by norm_num
+
+example (x : ℝ) : x ^ 2 - 2 * x ≤ 3 ↔ -1 ≤ x ∧ x ≤ 3 := by
+  constructor
+  · intro h
+    constructor
+    · nlinarith [sq_nonneg (x + 1)]
+    · nlinarith [sq_nonneg (x - 3)]
+  · rintro ⟨hl, hr⟩
+    have hx : 0 ≤ x + 1 := by linarith
+    nlinarith [mul_nonneg (sub_nonneg.mpr hr) hx]
+-- BOOK: end quad-sharp
 
 -- BOOK: begin quad-ineq
 -- A quadratic inequality: the solution set is the open interval (2, 3)

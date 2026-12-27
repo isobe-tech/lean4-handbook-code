@@ -14,7 +14,7 @@ example : Module.finrank ℝ ℂ = 2 :=
 -- BOOK: end field-ext
 
 -- BOOK: begin minpoly
--- The minimal polynomial: α is one of its roots, and it is irreducible
+-- Lean uses zero as the default when α is transcendental.
 example (K L : Type) [Field K] [Field L] [Algebra K L] (α : L) :
     (Polynomial.aeval α) (minpoly K α) = 0 :=
   minpoly.aeval K α
@@ -41,5 +41,26 @@ example (F E : Type) [Field F] [Field E] [Algebra F E]
     IsSolvable (minpoly F x).Gal :=
   isSolvable_gal_minpoly hx
 -- BOOK: end abel-ruffini
+
+-- BOOK: begin radical-root
+example {E : Type} [Field E] [Algebra ℚ E]
+    (x : E) (hx : x ^ 5 = 2) :
+    IsSolvable (minpoly ℚ x).Gal := by
+  apply isSolvable_gal_minpoly
+  apply solvableByRad.rad_mem (n := 5) (by decide)
+  rw [hx, ← one_add_one_eq_two]
+  exact add_mem (one_mem _) (one_mem _)
+-- BOOK: end radical-root
+
+-- BOOK: begin surd-equation
+example (a b : ℝ) (ha : a ^ 2 = 2) (hb : b ^ 2 = 3) :
+    (a + b) ^ 4 - 10 * (a + b) ^ 2 + 1 = 0 := by
+  have h : (a + b) ^ 2 - 5 = 2 * a * b := by
+    nlinarith
+  have h2 : ((a + b) ^ 2 - 5) ^ 2 = 24 := by
+    rw [h, mul_pow, mul_pow, ha, hb]
+    norm_num
+  nlinarith
+-- BOOK: end surd-equation
 
 end Handbook.C31

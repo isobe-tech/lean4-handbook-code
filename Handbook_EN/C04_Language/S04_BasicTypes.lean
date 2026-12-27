@@ -11,9 +11,10 @@ namespace Handbook.C04
 -- BOOK: end basic-sub
 
 -- BOOK: begin basic-bool
--- Bool is the truth value of the computational world.
--- Propositions (Prop) cannot be #eval'd; decide reduces them to Bool
--- for computation.
+-- Here a decision procedure can compute the answer.
+#check 2 < 3          -- 2 < 3 : Prop
+#check decide (2 < 3) -- decide (2 < 3) : Bool
+#eval (2 < 3)         -- output: true
 #eval decide (2 < 3)  -- output: true
 #eval decide (3 ∣ 12) -- output: true
 -- BOOK: end basic-bool
@@ -26,10 +27,18 @@ namespace Handbook.C04
 
 -- BOOK: begin basic-float
 -- Float is the world of approximation. 0.1 + 0.2 does not equal 0.3.
-#eval (0.1 + 0.2 : Float)         -- output: 0.300000000000000044
+#eval (0.1 + 0.2 : Float)         -- output: 0.300000
 #eval (0.1 + 0.2 : Float) == 0.3  -- output: false
 #eval (1 / 10 + 2 / 10 : ℚ)       -- over ℚ it is exactly 3/10
 -- BOOK: end basic-float
+
+-- BOOK: begin basic-float-bits
+#eval (0.3 : Float)                     -- 0.300000
+#eval (0.3 : Float).toBits.toNat        -- 4599075939470750515
+#eval (0.1 + 0.2 : Float).toBits.toNat  -- 4599075939470750516
+
+example : (1 / 10 + 2 / 10 : ℚ) = 3 / 10 := by norm_num
+-- BOOK: end basic-float-bits
 
 -- BOOK: begin basic-coe
 -- We move from a narrower type to a wider one with ↑ (coercion)

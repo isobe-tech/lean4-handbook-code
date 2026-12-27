@@ -37,16 +37,33 @@ example {Ω : Type} [MeasurableSpace Ω] (X : Ω → ℝ) (μ : Measure Ω) :
 -- BOOK: end variance-scale
 
 -- BOOK: begin chebyshev
--- Chebyshev's inequality: the probability of deviating from the mean
--- by c is at most Var/c².
--- The tail is bounded without assuming any distribution.
-#check @ProbabilityTheory.meas_ge_le_variance_div_sq
+example {Ω : Type} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {X : Ω → ℝ} (hX : MemLp X 2 μ) {c : ℝ} (hc : 0 < c) :
+    μ {ω | c ≤ |X ω - ∫ t, X t ∂μ|} ≤
+      ENNReal.ofReal (variance X μ / c ^ 2) :=
+  meas_ge_le_variance_div_sq hX hc
 -- BOOK: end chebyshev
 
 -- BOOK: begin strong-law
--- The law of large numbers: for independent, identically distributed
--- variables the sample mean approaches the expected value
+-- The theorem only needs pairwise independence.
 #check @ProbabilityTheory.strong_law_ae
 -- BOOK: end strong-law
+
+-- BOOK: begin central-limit
+open Filter in
+example {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω']
+    {P : Measure Ω} [IsProbabilityMeasure P]
+    {Q : Measure Ω'} [IsProbabilityMeasure Q]
+    {X : ℕ → Ω → ℝ} {Y : Ω' → ℝ}
+    (hY : HasLaw Y (gaussianReal 0 Var[X 0; P].toNNReal) Q)
+    (hX : MemLp (X 0) 2 P) (hi : iIndepFun X P)
+    (hd : ∀ i, IdentDistrib (X i) (X 0) P P) :
+    TendstoInDistribution
+      (fun (n : ℕ) ω => (Real.sqrt n)⁻¹ *
+        (∑ k ∈ Finset.range n, X k ω - n * P[X 0]))
+      atTop Y (fun _ => P) Q :=
+  tendstoInDistribution_inv_sqrt_mul_sum_sub hY hX hi hd
+-- BOOK: end central-limit
 
 end Handbook.C27

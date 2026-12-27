@@ -1,0 +1,4 @@
+/.lake/
+/build/
+/Read.lean
+.DS_Store

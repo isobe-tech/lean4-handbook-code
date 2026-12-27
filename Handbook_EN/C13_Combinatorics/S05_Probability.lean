@@ -52,7 +52,7 @@ example :
 -- BOOK: end expectation
 
 -- BOOK: begin binom-prob
--- Repeated trials: the probability of exactly three heads in five
+-- The probability of exactly three heads in five independent fair
 -- tosses is C(5,3)/2⁵
 example : (Nat.choose 5 3 : ℚ) / 2 ^ 5 = 5 / 16 := by
   have h : Nat.choose 5 3 = 10 := by decide
@@ -68,5 +68,38 @@ example : Nat.factorial 6 = 720 := by decide
 
 example (n : ℕ) : Nat.choose n 0 = 1 := Nat.choose_zero_right n
 -- BOOK: end comb-exercises
+
+-- BOOK: begin finite-conditional
+def firstSix := dice.filter (fun p => p.1 = 5)
+
+example : 0 < firstSix.card ∧ (sum7 ∩ firstSix).card = 1 ∧
+    firstSix.card = 6 := by decide
+
+example : (sum7 ∩ firstSix).card * dice.card =
+    sum7.card * firstSix.card := by decide
+-- BOOK: end finite-conditional
+
+-- BOOK: begin hand-ties
+example : (Finset.univ.filter fun x : Fin 3 → Fin 3 =>
+    (Finset.univ.image x).card ≠ 2).card = 9 := by decide
+
+example : (Finset.univ.filter fun x : Fin 4 → Fin 3 =>
+    (Finset.univ.image x).card ≠ 2).card = 39 := by decide
+-- BOOK: end hand-ties
+
+-- BOOK: begin monty-doors
+-- Fix the first choice at door 0.
+def host (prize : Fin 3) : Fin 3 := if prize = 1 then 2 else 1
+def switchTo (prize : Fin 3) : Fin 3 :=
+  if host prize = 1 then 2 else 1
+
+example : ∀ p : Fin 3, host p ≠ 0 ∧ host p ≠ p ∧
+    switchTo p ≠ 0 ∧ switchTo p ≠ host p := by decide
+
+example : ∀ p : Fin 3, switchTo p = p ↔ p ≠ 0 := by decide
+
+example : (Finset.univ.filter fun p => switchTo p = p).card = 2 :=
+  by decide
+-- BOOK: end monty-doors
 
 end Handbook.C13

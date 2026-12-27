@@ -38,4 +38,13 @@ example (S : Set ℝ) (hne : S.Nonempty) (b : ℝ)
   csSup_le hne hb
 -- BOOK: end reals-sup-lemmas
 
+-- BOOK: begin sup-approach
+example (A : Set ℝ) (hne : A.Nonempty) (hb : BddAbove A)
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ x ∈ A, sSup A - ε < x ∧ x ≤ sSup A := by
+  obtain ⟨x, hx, hlt⟩ := exists_lt_of_lt_csSup hne
+    (sub_lt_self (sSup A) hε)
+  exact ⟨x, hx, hlt, le_csSup hb hx⟩
+-- BOOK: end sup-approach
+
 end Handbook.C17

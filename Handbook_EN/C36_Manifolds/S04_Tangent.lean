@@ -1,5 +1,5 @@
 /- Chapter 36: Manifolds
-   36.4 Tangent spaces and differentiation on manifolds -/
+   36.5 Tangent spaces and differentiation on manifolds -/
 import Mathlib
 
 open Manifold

@@ -30,9 +30,7 @@ example : 1 + 1 ≠ 3 := by decide
 -- BOOK: end tour-compute2
 
 -- BOOK: begin tour-bignum
--- Arbitrary precision is a tool for counterexamples. The number
--- 2⁶⁷ − 1, which Mersenne claimed to be prime, is composite
--- (Cole, 1903).
+-- Verification of Cole's 1903 factorization.
 #eval 2 ^ 67 - 1   -- output: 147573952589676412927
 
 example : 2 ^ 67 - 1 = 193707721 * 761838257287 := by
@@ -99,7 +97,7 @@ theorem imo1959_p1 (n : ℕ) :
 -- BOOK: end tour-imo
 
 -- BOOK: begin tour-decide
--- A finite claim is settled by decide, which checks every case.
+-- The tactic evaluates the available decision procedure.
 -- 97 is prime; 91 is not (91 = 7 × 13).
 example : Nat.Prime 97 := by decide
 example : ¬ Nat.Prime 91 := by decide
@@ -154,34 +152,43 @@ example : (5 : ZMod 12) + 9 = 2 := by decide
 -- BOOK: end tour-exercises
 
 -- BOOK: begin tour-error
-/- Submitting a wrong proof:
-
-    example : 1 + 1 = 3 := rfl
-
-  Lean's reply (the error message):
-
-    type mismatch
-      rfl
-    has type
-      ?a = ?a : Prop
-    but is expected to have type
-      1 + 1 = 3 : Prop
-
-  "The type of rfl (an equation with the same shape on both sides)
-   does not match the requested type 1 + 1 = 3."  -/
+/--
+error: Type mismatch
+  rfl
+has type
+  ?m.16 = ?m.16
+but is expected to have type
+  1 + 1 = 3
+-/
+#guard_msgs in
+example : 1 + 1 = 3 := rfl
 -- BOOK: end tour-error
 
 -- BOOK: begin tour-error2
-/- Frequent error number two, a mistyped name:
-
-    example (a b : ℕ) : a.gcd b ∣ a := Nat.gcd_dvd_lef a b
-
-  Lean's reply:
-
-    unknown constant 'Nat.gcd_dvd_lef'
-
-  "No declaration by that name exists."
-  The correct name is Nat.gcd_dvd_left (the final t was missing). -/
+/-- error: Unknown constant `Nat.gcd_dvd_lef` -/
+#guard_msgs in
+example (a b : ℕ) : a.gcd b ∣ a := Nat.gcd_dvd_lef a b
 -- BOOK: end tour-error2
+
+-- BOOK: begin tour-repair
+example : 1 + 1 = 2 := rfl
+example (a b : ℕ) : a.gcd b ∣ a := Nat.gcd_dvd_left a b
+-- BOOK: end tour-repair
+
+-- BOOK: begin tour-cancel-check
+theorem cancelTwo (x y : ℕ) (h : 2 * x = 2 * y) : x = y := by
+  omega
+
+#check cancelTwo
+#print axioms cancelTwo
+-- BOOK: end tour-cancel-check
+
+-- BOOK: begin tour-cancel-test
+example : (0 : ℕ) * 1 = 0 * 2 ∧ 1 ≠ 2 := by decide
+
+example (c x y : ℕ) (hc : 0 < c) (h : c * x = c * y) :
+    x = y :=
+  Nat.eq_of_mul_eq_mul_left hc h
+-- BOOK: end tour-cancel-test
 
 end Handbook.C02

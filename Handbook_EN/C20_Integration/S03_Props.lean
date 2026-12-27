@@ -1,5 +1,5 @@
 /- Chapter 20: Integration
-   20.3 Properties of the integral -/
+   20.2 Properties of the integral -/
 import Mathlib
 
 open intervalIntegral MeasureTheory

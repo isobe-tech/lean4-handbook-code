@@ -20,8 +20,7 @@ example : IsIntegral ℤ (Real.sqrt 2) := by
   · exact Polynomial.monic_X_pow_sub_C 2 (by norm_num)
   · simp
 
--- 1/2 is algebraic but not an algebraic integer (a denominator
--- remains)
+-- Over the base field ℚ, the element 1/2 is integral.
 example : IsIntegral ℚ ((1 : ℚ) / 2) :=
   isIntegral_algebraMap
 -- BOOK: end algebraic-int
@@ -34,5 +33,15 @@ example : IsIntegral ℚ ((1 : ℚ) / 2) :=
 -- (the class number)
 #check @ClassGroup.fintypeOfAdmissibleOfFinite
 -- BOOK: end class-group
+
+-- BOOK: begin half-not-int
+example : ¬ IsIntegral ℤ ((1 : ℚ) / 2) := by
+  intro h
+  obtain ⟨z, hz⟩ := IsIntegrallyClosed.isIntegral_iff.mp h
+  have hz' : (z : ℚ) = 1 / 2 := by simpa using hz
+  have hz2 : (2 : ℚ) * z = 1 := by rw [hz']; norm_num
+  have : (2 : ℤ) * z = 1 := by exact_mod_cast hz2
+  omega
+-- BOOK: end half-not-int
 
 end Handbook.C35

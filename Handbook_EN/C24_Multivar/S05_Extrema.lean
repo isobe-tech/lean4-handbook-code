@@ -43,8 +43,22 @@ example (f : ℝ × ℝ → ℝ) (a : ℝ × ℝ) (hmin : IsLocalMin f a)
 
 -- BOOK: begin extrema-lagrange
 -- Constrained extrema: the method of Lagrange multipliers.
--- At a constrained extremum, the two gradients are parallel.
+-- The two derivatives satisfy a nontrivial linear relation.
 #check @IsLocalExtrOn.exists_multipliers_of_hasStrictFDerivAt_1d
 -- BOOK: end extrema-lagrange
+
+-- BOOK: begin singular-level
+example : IsMinOn (fun x : ℝ => x) {x | x^2 = 0} 0 := by
+  intro x hx
+  have e : x = 0 := by simpa using hx
+  exact le_of_eq e.symm
+
+example : HasDerivAt (fun x : ℝ => x^2) 0 0 := by
+  simpa using (hasDerivAt_pow 2 (0 : ℝ))
+
+example : HasDerivAt (fun x : ℝ => x) 1 0 := hasDerivAt_id' 0
+
+example : ¬ ∃ c : ℝ, 1 = c * 0 := by simp
+-- BOOK: end singular-level
 
 end Handbook.C24

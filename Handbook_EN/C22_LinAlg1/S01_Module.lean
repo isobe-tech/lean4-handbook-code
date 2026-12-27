@@ -37,4 +37,12 @@ example (S : Set V) (W : Submodule ℝ V) (h : S ⊆ W) :
   Submodule.span_le.mpr h
 -- BOOK: end span-mem
 
+-- BOOK: begin span-finite
+example (S : Set V) (x : V) :
+    x ∈ Submodule.span ℝ S ↔
+      ∃ (c : V → ℝ) (t : Finset V), ↑t ⊆ S ∧
+        Function.support c ⊆ t ∧ ∑ v ∈ t, c v • v = x :=
+  Submodule.mem_span_iff_exists_finset_subset
+-- BOOK: end span-finite
+
 end Handbook.C22

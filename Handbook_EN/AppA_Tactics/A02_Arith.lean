@@ -93,4 +93,15 @@ example (n : ℕ) (h : (n : ℤ) = 3) : n = 3 := by
   exact_mod_cast h
 -- BOOK: end t-cast
 
+-- BOOK: begin t-overlap
+example (x y : ℤ) (h : 2 * x + 1 ≤ y) : x + x < y := by
+  linarith
+
+example (x y : ℤ) (h : 2 * x + 1 ≤ y) : x + x < y := by
+  omega
+
+example (n : ℕ) : n - 1 + 1 = n ∨ n = 0 := by
+  omega
+-- BOOK: end t-overlap
+
 end Handbook.AppA

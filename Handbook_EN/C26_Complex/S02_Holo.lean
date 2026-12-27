@@ -14,11 +14,16 @@ example : Differentiable ℂ (fun z : ℂ => z ^ 2 + 2 * z + 1) := by
 -- BOOK: end holo-example
 
 -- BOOK: begin holo-real
--- Complex differentiable implies differentiable as a function of
--- two real variables (the Cauchy--Riemann side)
-#check @HasDerivAt.real_of_complex
+-- The same map, now viewed over ℝ.
+example {f : ℂ → ℂ} {z : ℂ} (h : DifferentiableAt ℂ f z) :
+    DifferentiableAt ℝ f z :=
+  h.real_of_complex
 
--- Conjugation is ℝ-linear but not ℂ-linear, so it is not holomorphic
+-- A different operation: restrict to ℝ and take real parts.
+example {f : ℂ → ℂ} {x : ℝ} {c : ℂ} (h : HasDerivAt f c (x : ℂ)) :
+    HasDerivAt (fun t : ℝ => (f t).re) c.re x :=
+  h.real_of_complex
+
 #check @Complex.conjCLE
 -- BOOK: end holo-real
 

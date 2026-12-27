@@ -60,7 +60,16 @@ def double : ℚ ≃ ℚ where
   right_inv y := by dsimp; ring
 
 #eval double 3        -- Output: 7
-#eval double.symm 7   -- Output: 3(Back)
+#eval double.symm 7   -- Output: 3
 -- BOOK: end equiv
+
+-- BOOK: begin equiv-square
+noncomputable def squareOnNonneg :
+    {x : ℝ // 0 ≤ x} ≃ {x : ℝ // 0 ≤ x} where
+  toFun x := ⟨x.val ^ 2, sq_nonneg x.val⟩
+  invFun y := ⟨Real.sqrt y.val, Real.sqrt_nonneg y.val⟩
+  left_inv x := Subtype.ext (Real.sqrt_sq x.property)
+  right_inv y := Subtype.ext (Real.sq_sqrt y.property)
+-- BOOK: end equiv-square
 
 end Handbook.C08

@@ -1,5 +1,5 @@
 /- Chapter 22: Linear algebra I
-   22.7 Quotient spaces, dimension formulas, duality -/
+   22.9 Quotient spaces, dimension formulas and duality -/
 import Mathlib
 
 namespace Handbook.C22

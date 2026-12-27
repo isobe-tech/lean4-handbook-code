@@ -1,5 +1,5 @@
 /- Chapter 31: Field theory and Galois theory
-   31.6 The Galois correspondence -/
+   31.6 and 31.7: The Galois group and the correspondence -/
 import Mathlib
 
 namespace Handbook.C31
@@ -26,5 +26,20 @@ example (F E : Type) [Field F] [Field E] [Algebra F E]
 -- of quite different appearance that coincide
 #check @IsGalois.tfae
 -- BOOK: end galois-tfae
+
+-- BOOK: begin round-trips
+open IntermediateField in
+example {F E : Type} [Field F] [Field E] [Algebra F E]
+    [FiniteDimensional F E] (H : Subgroup (E ≃ₐ[F] E)) :
+    fixingSubgroup (fixedField H) = H :=
+  fixingSubgroup_fixedField H
+
+open IntermediateField in
+example {F E : Type} [Field F] [Field E] [Algebra F E]
+    [FiniteDimensional F E] [IsGalois F E]
+    (K : IntermediateField F E) :
+    fixedField (fixingSubgroup K) = K :=
+  IsGalois.fixedField_fixingSubgroup K
+-- BOOK: end round-trips
 
 end Handbook.C31

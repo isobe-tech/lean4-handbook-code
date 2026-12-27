@@ -13,14 +13,13 @@ example (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y]
 -- BOOK: end connected-image
 
 -- BOOK: begin connected-icc
--- An interval is connected. This lemma and the one above give the
--- intermediate value theorem.
+-- The interval is preconnected, even when b < a makes it empty.
 example (a b : ℝ) : IsPreconnected (Set.Icc a b) :=
   isPreconnected_Icc
 -- BOOK: end connected-icc
 
 -- BOOK: begin ivt
--- Meaning: all values between f a and f b appear in the image
+-- If f a ≤ f b, all values from f a to f b occur in the image.
 example (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℝ)
     (hf : ContinuousOn f (Set.Icc a b)) :
     Set.Icc (f a) (f b) ⊆ f '' Set.Icc a b :=

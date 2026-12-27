@@ -7,7 +7,7 @@ open Lean Elab Tactic Meta
 
 -- BOOK: begin tactic-combinator
 -- first picks the first tactic that succeeds.
--- The goal is nonlinear, so omega fails and ring is taken.
+-- Here ring proves an identity involving nonlinear terms.
 example (a b : ℤ) : (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by
   first
   | omega
@@ -32,10 +32,10 @@ example (p : Prop) (hp : p) : p ∧ (2 = 2) := by
 
 -- BOOK: begin elab-count
 -- A tactic that counts the hypotheses and reports the number
-elab "count_hyps" : tactic => do
+elab "count_hyps" : tactic => withMainContext do
   let mut n : Nat := 0
   for d in ← getLCtx do
-    if !d.isImplementationDetail then
+    if !d.isImplementationDetail && (← isProp d.type) then
       n := n + 1
   logInfo m!"Number of assumptions: {n}"
 
@@ -47,10 +47,10 @@ example (a b : ℕ) (_h1 : a = b) (_h2 : b = a) : True := by
 
 -- BOOK: begin elab-with-arg
 -- A tactic taking an argument: receive a term and hand it to exact
-elab "my_exact " t:term : tactic => do
+elab "my_exact " t:term : tactic => withMainContext do
   let g ← getMainGoal
-  let e ← elabTerm t (← g.getType)
-  g.assign e
+  let e ← elabTermEnsuringType t (← g.getType)
+  closeMainGoal `my_exact e
 
 example (p : Prop) (hp : p) : p := by
   my_exact hp

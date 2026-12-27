@@ -26,9 +26,20 @@ noncomputable example :
 -- BOOK: begin crt-coprime
 -- It fails without coprimality: ℤ/4 is not isomorphic to ℤ/2 × ℤ/2
 -- (the left has an element of order 4, while the right does not)
-example : ((2 : ZMod 4) + 2) = 0 := by decide
+example : (1 : ZMod 4) + 1 ≠ 0 := by decide
 
 example : ∀ x : ZMod 2 × ZMod 2, x + x = 0 := by decide
 -- BOOK: end crt-coprime
+
+-- BOOK: begin crt-noniso
+example : ¬ Nonempty (ZMod 4 ≃+ (ZMod 2 × ZMod 2)) := by
+  rintro ⟨e⟩
+  have h : ∀ x : ZMod 2 × ZMod 2, x + x = 0 := by decide
+  have h1 : (1 : ZMod 4) + 1 = 0 := by
+    apply e.injective
+    rw [map_add, map_zero]
+    exact h (e 1)
+  exact (by decide : (1 : ZMod 4) + 1 ≠ 0) h1
+-- BOOK: end crt-noniso
 
 end Handbook.C14

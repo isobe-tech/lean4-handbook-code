@@ -31,17 +31,38 @@ example : parityBit (Quotient.mk parity 7) = 1 := rfl
 -- BOOK: end quotient-lift
 
 -- BOOK: begin quotient-square
--- The same mechanism on ℤ modulo 3: n ↦ [n²] descends to the quotient
--- because n ≡ m (mod 3) forces n² ≡ m² (mod 3)
 def mod3 : Setoid ℤ :=
   ⟨fun a b => a % 3 = b % 3,
    ⟨fun _ => rfl, Eq.symm, Eq.trans⟩⟩
 
+def squareClass : Quotient mod3 → Quotient mod3 :=
+  Quotient.lift (fun n => Quotient.mk mod3 (n ^ 2))
+    (fun _ _ h => Quotient.sound (Int.ModEq.pow 2 h))
+-- BOOK: end quotient-square
+
+-- BOOK: begin quotient-test
+example : squareClass (Quotient.mk mod3 4) =
+    squareClass (Quotient.mk mod3 1) :=
+  congrArg squareClass (Quotient.sound rfl)
+
+example : squareClass (Quotient.mk mod3 4) = Quotient.mk mod3 1 :=
+  Quotient.sound (show (4 : ℤ) ^ 2 % 3 = 1 % 3 by decide)
+
+example : ¬ ∃ g : Quotient mod3 → ℤ,
+    ∀ n : ℤ, g (Quotient.mk mod3 n) = n ^ 2 := by
+  rintro ⟨g, hg⟩
+  have h : Quotient.mk mod3 4 = Quotient.mk mod3 1 :=
+    Quotient.sound rfl
+  have bad := congrArg g h
+  rw [hg, hg] at bad
+  norm_num at bad
+-- BOOK: end quotient-test
+
+-- BOOK: begin quotient-canonical
 def sqMod3 : Quotient mod3 → ℤ :=
   Quotient.lift (fun n => n ^ 2 % 3) (fun _ _ h => Int.ModEq.pow 2 h)
 
--- 4 ≡ 1 (mod 3), and both squares leave the remainder 1
 example : sqMod3 (Quotient.mk mod3 4) = 1 := by decide
--- BOOK: end quotient-square
+-- BOOK: end quotient-canonical
 
 end Handbook.C16

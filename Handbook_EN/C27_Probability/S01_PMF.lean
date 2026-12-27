@@ -43,4 +43,18 @@ example (p : PMF Bool) (f : Bool → PMF Bool) (b : Bool) :
   PMF.bind_apply p f b
 -- BOOK: end pmf-bind
 
+-- BOOK: begin all-events
+section
+local instance : MeasurableSpace ℝ := ⊤
+
+example : IsProbabilityMeasure (Measure.dirac (0 : ℝ)) :=
+  inferInstance
+
+example (s : Set ℝ) :
+    MeasurableSet s ∧ Measure.dirac (0 : ℝ) s = s.indicator 1 0 := by
+  have hs : MeasurableSet s := trivial
+  exact ⟨hs, Measure.dirac_apply' 0 hs⟩
+end
+-- BOOK: end all-events
+
 end Handbook.C27

@@ -16,20 +16,22 @@ example (a b : ℕ → ℝ) (L M : ℝ)
   ha.add hb
 -- BOOK: end limits-add
 
--- BOOK: begin limits-mul-unique
+-- BOOK: begin limits-mul
 -- The limit of a product is written by composition too
 example (a b : ℕ → ℝ) (L M : ℝ)
     (ha : Tendsto a atTop (𝓝 L))
     (hb : Tendsto b atTop (𝓝 M)) :
     Tendsto (fun n => a n * b n) atTop (𝓝 (L * M)) :=
   ha.mul hb
+-- BOOK: end limits-mul
 
+-- BOOK: begin limits-unique
 -- The limit is unique (because ℝ is a Hausdorff space)
 example (a : ℕ → ℝ) (L M : ℝ)
     (hL : Tendsto a atTop (𝓝 L))
     (hM : Tendsto a atTop (𝓝 M)) : L = M :=
   tendsto_nhds_unique hL hM
--- BOOK: end limits-mul-unique
+-- BOOK: end limits-unique
 
 -- BOOK: begin limits-squeeze
 -- The squeeze theorem

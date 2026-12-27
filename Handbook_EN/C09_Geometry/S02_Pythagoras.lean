@@ -39,4 +39,29 @@ example (a b c : EuclideanSpace ℝ (Fin 2)) :
     a b c
 -- BOOK: end geo-apollonius
 
+-- BOOK: begin geo-sine
+example (a b c : EuclideanSpace ℝ (Fin 2)) :
+    Real.sin (∠ a b c) * dist b c =
+      Real.sin (∠ c a b) * dist c a :=
+  EuclideanGeometry.law_sin a b c
+
+example (t : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) :
+    dist (t.points 0) (t.points 2) /
+      Real.sin (∠ (t.points 0) (t.points 1) (t.points 2)) =
+      2 * t.circumradius :=
+  t.dist_div_sin_angle_eq_two_mul_circumradius
+    (by decide) (by decide) (by decide)
+-- BOOK: end geo-sine
+
+-- BOOK: begin geo-lookup
+#check EuclideanGeometry.law_cos
+open EuclideanGeometry in
+#check
+  dist_sq_eq_dist_sq_add_dist_sq_sub_two_mul_dist_mul_dist_mul_cos_angle
+open EuclideanGeometry in
+#check dist_sq_add_dist_sq_eq_two_mul_dist_midpoint_sq_add_half_dist_sq
+#check Affine.Simplex.circumcenter
+#check Affine.Simplex.mongePoint
+-- BOOK: end geo-lookup
+
 end Handbook.C09

@@ -27,7 +27,7 @@ instance : MySemigroup ℕ where
 
 -- BOOK: begin hier-mathlib
 -- mathlib's hierarchy is built by the same mechanism
-#check @Monoid          -- One and Semigroup bundled together
+#check @Monoid          -- semigroup with a two-sided identity
 #check @Group           -- Monoid with inverses added
 #check @CommGroup       -- Group with commutativity added
 

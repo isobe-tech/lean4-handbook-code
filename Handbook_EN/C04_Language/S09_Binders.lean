@@ -4,7 +4,7 @@ import Mathlib
 namespace Handbook.C04
 
 -- BOOK: begin bind-explicit
--- () is an explicit argument. The caller must always write it.
+-- In a fully applied expression, supply the explicit argument.
 def pairUp (α : Type) (a b : α) : α × α := (a, b)
 
 #check pairUp ℕ 1 2
@@ -41,9 +41,10 @@ end
 -- BOOK: end bind-variable
 
 -- BOOK: begin bind-strict
--- ⦃⦄ is strict implicit. It stays unfilled until an explicit argument
--- follows.
-example {α : Type} (f : α → α) (a : α) : α := f a
+def strictPair ⦃α : Type⦄ (a b : α) : α × α := (a, b)
+
+#check strictPair
+#check strictPair 1 2
 -- BOOK: end bind-strict
 
 end Handbook.C04

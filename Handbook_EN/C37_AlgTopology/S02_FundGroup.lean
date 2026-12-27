@@ -25,4 +25,11 @@ noncomputable example (X : Type) [TopologicalSpace X] (x : X) :
 example : PathConnectedSpace ℝ := by infer_instance
 -- BOOK: end fundamental-groupoid
 
+-- BOOK: begin induced-hom
+noncomputable example {X Y : Type} [TopologicalSpace X]
+    [TopologicalSpace Y] (f : C(X, Y)) (x : X) :
+    FundamentalGroup X x →* FundamentalGroup Y (f x) :=
+  FundamentalGroup.map f x
+-- BOOK: end induced-hom
+
 end Handbook.C37

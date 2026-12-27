@@ -1,5 +1,5 @@
 /- Chapter 35: Number theory
-   35.4 Pell's equation -/
+   35.3 Pell's equation -/
 import Mathlib
 
 namespace Handbook.C35
@@ -21,7 +21,7 @@ example : (2 : ℤ) ^ 2 - 3 * 1 ^ 2 = 1 := by norm_num
 -- (3+2√2)² = 17 + 12√2
 example : (17 : ℤ) ^ 2 - 2 * 12 ^ 2 = 1 := by norm_num
 
--- d = 4 is a square, so only the trivial solution remains
+-- With d = 4 and x fixed at 1, y must vanish.
 example (y : ℤ) (h : (1 : ℤ) ^ 2 - 4 * y ^ 2 = 1) : y = 0 := by
   have h4 : (4 : ℤ) * y ^ 2 = 0 := by linarith
   have hy : y ^ 2 = 0 := by linarith

@@ -50,14 +50,23 @@ example (x : ℚ) : (-x) ^ 3 = -(x ^ 3) := by ring
 
 -- BOOK: begin fun-gallery
 -- A function needing care about its domain:
--- √ returns the junk value 0 on negative input
+-- Real.sqrt returns 0 on negative inputs.
 example : Real.sqrt (-4) = 0 := by
   rw [Real.sqrt_eq_zero']
   norm_num
 
 -- The identity: a function that does nothing is a function all the same
 example (x : ℚ) : id x = x := rfl
-example : Function.Injective (id : ℚ → ℚ) := fun a b h => h
+example : Function.Injective (id : ℚ → ℚ) := fun _ _ h => h
 -- BOOK: end fun-gallery
+
+-- BOOK: begin fun-sqrt-domain
+example (x : ℝ) (hx : 0 ≤ x) : Real.sqrt x ^ 2 = x :=
+  Real.sq_sqrt hx
+
+example : ¬ Real.sqrt (-4) ^ 2 = -4 := by
+  have h := sq_nonneg (Real.sqrt (-4))
+  linarith
+-- BOOK: end fun-sqrt-domain
 
 end Handbook.C08

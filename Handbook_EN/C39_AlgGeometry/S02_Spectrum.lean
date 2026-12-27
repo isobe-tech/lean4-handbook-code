@@ -63,4 +63,17 @@ example : Ideal.comap (Int.castRingHom ℚ) (⊥ : Ideal ℚ) = ⊥ := by
   simp [Ideal.mem_comap]
 -- BOOK: end prime-vs-maximal
 
+-- BOOK: begin radical-comparison
+open MvPolynomial in
+example {k : Type} [Field k] [IsAlgClosed k] {n : ℕ}
+    (J : Ideal (MvPolynomial (Fin n) k)) :
+    vanishingIdeal k (zeroLocus k J) = J.radical :=
+  vanishingIdeal_zeroLocus_eq_radical J
+
+open PrimeSpectrum in
+example {R : Type} [CommRing R] (J : Ideal R) :
+    vanishingIdeal (zeroLocus J) = J.radical :=
+  vanishingIdeal_zeroLocus_eq_radical J
+-- BOOK: end radical-comparison
+
 end Handbook.C39

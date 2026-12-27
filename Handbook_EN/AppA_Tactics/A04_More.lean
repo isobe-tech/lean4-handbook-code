@@ -16,10 +16,9 @@ example (x : ℝ) (h : ∀ ε > 0, x ≤ ε) : x ≤ 0 := by
 -- BOOK: begin t-contrapose
 -- contrapose!: take the contrapositive; with ! it also tidies up
 -- negations
-example (n : ℕ) (h : n ^ 2 ≠ 0) : n ≠ 0 := by
+example (a b : ℕ) (h : a + 1 ≤ b + 1) : a ≤ b := by
   contrapose! h
-  rw [h]
-  ring
+  exact Nat.succ_lt_succ h
 -- BOOK: end t-contrapose
 
 -- BOOK: begin t-cases

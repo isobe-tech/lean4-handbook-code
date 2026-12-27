@@ -1,12 +1,12 @@
 /- Chapter 39: Introduction to algebraic geometry
-   39.5 Sheaves and schemes -/
+   39.4 Sheaves and schemes -/
 import Mathlib
 
 namespace Handbook.C39
 
 -- BOOK: begin sheaf
--- A sheaf is a contravariant functor from the category of open sets
--- to the category of rings (Chapter 38)
+-- Open sets form a poset. A presheaf restricts along inclusions.
+-- A sheaf also glues compatible local sections uniquely.
 #check @TopologicalSpace.Opens
 -- BOOK: end sheaf
 
@@ -21,11 +21,30 @@ example : CommRing (Localization.Away (2 : ℤ)) := by
 -- BOOK: end localization
 
 -- BOOK: begin scheme
--- Schemes: the basic notion of modern algebraic geometry,
--- completely formalized
+-- Inspect the type of schemes and the affine scheme functor.
 #check @AlgebraicGeometry.Scheme
 -- the Spec functor: an affine scheme out of a commutative ring
 #check @AlgebraicGeometry.Spec
 -- BOOK: end scheme
+
+-- BOOK: begin restriction
+example : ¬Function.Injective (fun f : Bool → ℤ => f false) := by
+  intro hinj
+  have h : (fun _ : Bool => (0 : ℤ)) =
+      (fun b : Bool => if b then 1 else 0) := hinj rfl
+  have e := congrFun h true
+  norm_num at e
+-- BOOK: end restriction
+
+-- BOOK: begin point-group
+noncomputable example {K : Type} [Field K] [DecidableEq K]
+    (W : WeierstrassCurve.Affine K) : AddCommGroup W.Point :=
+  inferInstance
+
+example {K : Type} [Field K] [DecidableEq K]
+    {W : WeierstrassCurve.Affine K} (P Q : W.Point) :
+    (P + Q) - Q = P :=
+  add_sub_cancel_right P Q
+-- BOOK: end point-group
 
 end Handbook.C39
