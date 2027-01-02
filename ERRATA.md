@@ -34,6 +34,33 @@ mathlib では宣言名が変わっていることがありますが、それは
 
 ## English
 
+### Corrections to the December 2026 English revision (EN-2026-12)
+
+**2 January 2027.** Page numbers below refer to the numbers printed at the foot of the pages in the December English eBook. Kindle locations and paperback pages differ. These corrections concern the exposition. The accompanying Lean source files are unchanged.
+
+#### Corrections
+
+| Where to look | What to change |
+|---|---|
+| §7.3, pp. 176–177 | Linear combinations of inequalities alone do not settle every integer problem. For example, `0 < n < 1` has a real solution but no integer solution. Use `omega` for the integer contradiction. For `div_le_div_of_nonneg_left`, assume `0 ≤ a` and `0 < b ≤ c`. The conclusion is `a/c ≤ a/b`, with equality possible. |
+| §§19.2 and 19.6, pp. 529 and 545 | Complex differentiability **throughout an open set** implies analyticity there. A derivative at a single point is insufficient. The function $z \mapsto \lvert z\rvert^2$ is complex differentiable only at zero. For real functions, continuity at a point is a limit condition. Connectedness of the graph is not a definition of continuity. |
+| Table 19.5, p. 545 | The Taylor series of $\ln(1+x)$ about zero converges for $-1 < x \leq 1$. At $x=1$ it is the alternating harmonic series and sums to $\ln 2$. At $x=-1$ it diverges. The geometric series for $1/(1-x)$ diverges at both endpoints. |
+| §19.6, pp. 545–546 | Convergence to the original function implies convergence of the Taylor series. The converse can fail. Extend $e^{-1/x^2}$ by zero at the origin. Its Taylor series at zero converges everywhere to zero, while the function is positive away from zero. |
+| Chapter 20, pp. 559 and 575–576, especially Table 20.3 | Riemann sums use signed contributions. The area between two continuous graphs on $[a,b]$, with $a<b$, is $\int_a^b \lvert f(x)-g(x)\rvert\,dx$. The formula without the absolute value requires $f\geq g$. For $f(x)=x$ and $g(x)=0$ on $[-1,1]$, the area is 1 and the signed integral is 0. |
+| Table 20.3, p. 576 | The graph-length formula shown assumes a continuously differentiable graph. For a probability density $f$ on the real line the finite mean is $\int_{\mathbb R} x f(x)\,dx$, assuming $\int_{\mathbb R} \lvert x\rvert f(x)\,dx < \infty$. |
+| Chapter 20, pp. 580–581 | The space of integrable functions modulo equality almost everywhere is $L^1$. The general notation $L^p$ requires a condition on the power $p$ of the absolute value for finite positive $p$. Pointwise convergence alone does not justify passing a limit through an integral, even for Lebesgue integration. |
+| §22.9, pp. 635–636 | A complement need not be unique. For the zero subspace the only complement is the whole space, and for the whole space it is the zero subspace. The quotient map restricts to an isomorphism from each complement onto the quotient. A derivative is a covector in the real-valued case discussed here. |
+| §27.9, p. 802 | To define $P(A\mid B)$ by restricting to $B$ and normalizing, require $P(B)>0$. |
+| §33.2, p. 969 | The example using `hf.measurable` equips both real lines with their Borel σ-algebras. An arbitrary choice of measurable structures need not make a continuous function measurable. |
+
+#### Proof details and hypotheses
+
+- **§14.5, p. 380.** Each row of the table of nonzero residues modulo 7 permutes the six entries. The product gives $a^6\cdot 6!\equiv 6!\pmod 7$. Cancellation works because $6!$ is invertible modulo 7.
+- **Chapter 20, pp. 575–576 and 580–581.** The symmetric principal value of the integral of $x$ on the real line is zero. The ordinary improper integral diverges because each tail must converge separately. For the shrinking-interval example on $[0,1]$, replacing height $n$ by $\sqrt n$ yields integral $1/\sqrt n$. An integrable bound is $1/\sqrt x$ for positive $x$, extended by zero at zero.
+- **§26.12, p. 776.** On an open disc, `DiffContOnCl` requires differentiability in the interior and continuity on the closure. The principal square root of $1-z$ on the unit disc illustrates why a derivative at the boundary point $1$ would be too strong.
+- **§44.10, p. 1264.** In `cube_interval`, the caller supplies `hmn : m ≤ n`. The proof uses `nicomachus` twice in reverse and `Nat.succ_le_succ hmn` to split the range. At $m=n$ the interval is empty.
+- **Arithmetic tensor geometry, p. 1284.** Primality enters the argument over a field. Once divisibility is given, `smallDet` needs only an integer modulus $M>2B^2$.
+
 ### Corrections to the August 2026 release
 
 The following corrections are incorporated in the expanded English revision `EN-2026-12`. Chapter references work across printings. See the [revision guide](Handbook_EN/REVISION.md) for the two Lean environments and [the original snapshot](https://github.com/isobe-tech/lean4-handbook-code/tree/f80239ef4e6429be593b3448bbfbd7e744d7f461/Handbook_EN) for the earlier files.
